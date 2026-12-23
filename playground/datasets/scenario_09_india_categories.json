@@ -1,0 +1,24 @@
+{
+  "title": "Fictional regional operating models",
+  "subtitle": "Synthetic classifications for categorical rendering tests",
+  "source": "Synthetic playground data · categories are fictional",
+  "synthetic": true,
+  "kind": "categorical",
+  "options": {"theme": "editorial", "figsize": [10, 9]},
+  "values": {
+    "Andaman and Nicobar Islands": "Island network", "Andhra Pradesh": "Coastal network",
+    "Arunachal Pradesh": "Mountain network", "Assam": "Eastern network", "Bihar": "Eastern network",
+    "Chandigarh": "Metro network", "Chhattisgarh": "Central network",
+    "Dadra and Nagar Haveli and Daman and Diu": "Coastal network", "Delhi": "Metro network",
+    "Goa": "Coastal network", "Gujarat": "Coastal network", "Haryana": "Northern network",
+    "Himachal Pradesh": "Mountain network", "Jammu and Kashmir": "Mountain network",
+    "Jharkhand": "Eastern network", "Karnataka": "Southern network", "Kerala": "Southern network",
+    "Ladakh": "Mountain network", "Lakshadweep": "Island network", "Madhya Pradesh": "Central network",
+    "Maharashtra": "Western network", "Manipur": "Eastern network", "Meghalaya": "Eastern network",
+    "Mizoram": "Eastern network", "Nagaland": "Eastern network", "Odisha": "Coastal network",
+    "Puducherry": "Coastal network", "Punjab": "Northern network", "Rajasthan": "Northern network",
+    "Sikkim": "Mountain network", "Tamil Nadu": "Southern network", "Telangana": "Southern network",
+    "Tripura": "Eastern network", "Uttar Pradesh": "Northern network", "Uttarakhand": "Mountain network",
+    "West Bengal": "Eastern network"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "04",
+  "scenario": "Company Budget Treemap",
+  "engine": "hierarchy",
+  "last_attempt": {
+    "id": "04",
+    "run_id": "2026-12-23T08:20:33.509821+00:00",
+    "executed_at": "2026-12-23T08:20:34.368334+00:00",
+    "completed_at": "2026-12-23T08:20:35.394671+00:00",
+    "scenario": "Company Budget Treemap",
+    "engine": "hierarchy",
+    "status": "passed",
+    "dataset": "datasets/scenario_04_company_budget.json",
+    "dataset_size": 13,
+    "dataset_source": "Synthetic playground data",
+    "synthetic": true,
+    "unit": "USD millions",
+    "description": "Synthetic department and subdepartment budget allocation.",
+    "render_seconds": 0.665,
+    "repeat_seconds": 0.3577,
+    "file_sizes": {
+      "png": 240058,
+      "svg": 95778,
+      "pdf": 50129
+    },
+    "warnings": [],
+    "checks": [
+      "9 leaf values preserved",
+      "root total 146 reconciles",
+      "23 visible text bounds inspected",
+      "repeat-run layout/data signature matched"
+    ],
+    "visual_issues": "No material visual issue; parent summaries and leaf labels remain legible and inside the chart.",
+    "visual_severity": "none",
+    "exception": null,
+    "traceback": null,
+    "outputs": {
+      "png": "outputs/hierarchy/04_company_budget_treemap.png",
+      "svg": "outputs/hierarchy/04_company_budget_treemap.svg",
+      "pdf": "outputs/hierarchy/04_company_budget_treemap.pdf"
+    }
+  },
+  "last_success": {
+    "id": "04",
+    "run_id": "2026-12-23T08:20:33.509821+00:00",
+    "executed_at": "2026-12-23T08:20:34.368334+00:00",
+    "completed_at": "2026-12-23T08:20:35.394671+00:00",
+    "scenario": "Company Budget Treemap",
+    "engine": "hierarchy",
+    "status": "passed",
+    "dataset": "datasets/scenario_04_company_budget.json",
+    "dataset_size": 13,
+    "dataset_source": "Synthetic playground data",
+    "synthetic": true,
+    "unit": "USD millions",
+    "description": "Synthetic department and subdepartment budget allocation.",
+    "render_seconds": 0.665,
+    "repeat_seconds": 0.3577,
+    "file_sizes": {
+      "png": 240058,
+      "svg": 95778,
+      "pdf": 50129
+    },
+    "warnings": [],
+    "checks": [
+      "9 leaf values preserved",
+      "root total 146 reconciles",
+      "23 visible text bounds inspected",
+      "repeat-run layout/data signature matched"
+    ],
+    "visual_issues": "No material visual issue; parent summaries and leaf labels remain legible and inside the chart.",
+    "visual_severity": "none",
+    "exception": null,
+    "traceback": null,
+    "outputs": {
+      "png": "outputs/hierarchy/04_company_budget_treemap.png",
+      "svg": "outputs/hierarchy/04_company_budget_treemap.svg",
+      "pdf": "outputs/hierarchy/04_company_budget_treemap.pdf"
+    }
+  }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pix playground gallery</title>
+<style>
+:root{color-scheme:light;--paper:#f4f1e9;--ink:#1e252b;--muted:#687078;--line:#d8d2c5;--accent:#315f78;--ok:#2d6a4f;--old:#705d3d;--bad:#9b3d3d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,main{width:min(1500px,calc(100% - 2rem));margin:auto}header{padding:3.5rem 0 2rem;border-bottom:1px solid var(--line)}h1{margin:0;font:600 clamp(2.4rem,6vw,5.4rem)/.95 Georgia,serif;letter-spacing:-.035em}header p{max-width:720px;margin:1.2rem 0 0;color:var(--muted);font-size:1.05rem}
+section{padding:2.5rem 0;border-bottom:1px solid var(--line)}h2{margin:0 0 1rem;font:600 1.65rem/1.1 Georgia,serif}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:1rem}.card{display:flex;flex-direction:column;min-width:0;padding:1rem;background:#fff;border:1px solid var(--line)}.card-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem}.number{font:700 .8rem/1 ui-monospace,SFMono-Regular,monospace;color:var(--accent);letter-spacing:.12em}.status{padding:.3rem .5rem;border-radius:999px;font-size:.72rem;font-weight:700;text-align:right}.status.current{color:var(--ok);background:#e6f2eb}.status.historical{color:var(--old);background:#f2ecdf}.status.failed{color:var(--bad);background:#f8e8e8}h3{margin:.75rem 0 .2rem;font-size:1.2rem;line-height:1.2}.description{min-height:3em;margin:0 0 .85rem;color:var(--muted)}.preview{display:block;aspect-ratio:16/9;overflow:hidden;background:#e9e6de;border:1px solid #e2ded4}.preview img{width:100%;height:100%;object-fit:contain;display:block}.missing{display:grid;place-items:center;aspect-ratio:16/9;background:#eeeae2;color:var(--bad);border:1px dashed var(--line)}dl{margin:.9rem 0}dl div{display:grid;grid-template-columns:9rem 1fr;gap:.5rem;padding:.2rem 0}dt{color:var(--muted)}dd{margin:0;font-weight:600}nav{margin-top:auto;padding-top:.7rem;border-top:1px solid #ece8df}a{color:var(--accent);text-underline-offset:.15em}nav span{color:var(--muted)}footer{width:min(1500px,calc(100% - 2rem));margin:auto;padding:2rem 0 3rem;color:var(--muted)}
+@media(max-width:540px){header{padding-top:2rem}.status{max-width:13rem}dl div{grid-template-columns:1fr}dd{margin-bottom:.25rem}}
+</style></head><body>
+<header><h1>Pix playground</h1><p>Ten reproducible consumer-style scenarios. Green cards were rendered in the latest run; tan cards show valid artifacts retained from earlier successful runs.</p></header>
+<main><section><h2>Flow</h2><div class="grid"><article class="card">
+  <div class="card-head"><span class="number">01</span>
+    <span class="status current">Current run passed</span></div>
+  <h3>Business Revenue Flow</h3>
+  <p class="description">Synthetic annual revenue allocation with multiple outgoing branches.</p>
+  <a class="preview" href="outputs/flow/01_business_revenue_flow.png"><img src="outputs/flow/01_business_revenue_flow.png" alt="Business Revenue Flow PNG preview" loading="lazy"></a>
+  <dl><div><dt>Engine</dt><dd>Flow</dd></div>
+      <div><dt>Data</dt><dd>Synthetic data</dd></div>
+      <div><dt>Last successful render</dt><dd>2026-12-23 08:20:33 UTC</dd></div>
+      <div><dt>Artifacts</dt><dd>All exports valid</dd></div></dl>
+  <nav><a href="outputs/flow/01_business_revenue_flow.png">PNG</a> · <a href="outputs/flow/01_business_revenue_flow.svg">SVG</a> · <a href="outputs/flow/01_business_revenue_flow.pdf">PDF</a></nav>
+</article>
+<article class="card">
+  <div class="card-head"><span class="number">02</span>
+    <span class="status current">Current run passed</span></div>
+  <h3>Energy Distribution</h3>
+  <p class="description">Synthetic multi-stage electricity generation, transmission, and consumption.</p>
+  <a class="preview" href="outputs/flow/02_energy_distribution.png"><img src="outputs/flow/02_energy_distribution.png" alt="Energy Distribution PNG preview" loading="lazy"></a>
+  <dl><div><dt>Engine</dt><dd>Flow</dd></div>
+      <div><dt>Data</dt><dd>Synthetic data</dd></div>
+      <div><dt>Last successful render</dt><dd>2026-12-23 08:20:34 UTC</dd></div>
+      <div><dt>Artifacts</dt><dd>All exports valid</dd></div></dl>
+  <nav><a href="outputs/flow/02_energy_distribution.png">PNG</a> · <a href="outputs/flow/02_energy_distribution.svg">SVG</a> · <a href="outputs/flow/02_energy_distribution.pdf">PDF</a></nav>
+</article>
+<article class="card">
+  <div class="card-head"><span class="number">03</span>
+    <span class="status current">Current run passed</span></div>
+  <h3>Complex Website Traffic</h3>
+  <p class="description">Synthetic acquisition-to-page-to-conversion traffic with unequal routes.</p>
+  <a class="preview" href="outputs/flow/03_complex_website_traffic.png"><img src="outputs/flow/03_complex_website_traffic.png" alt="Complex Website Traffic PNG preview" loading="lazy"></a>
+  <dl><div><dt>Engine</dt><dd>Flow</dd></div>
+      <div><dt>Data</dt><dd>Synthetic data</dd></div>
+      <div><dt>Last successful render</dt><dd>2026-12-23 08:20:34 UTC</dd></div>
+      <div><dt>Artifacts</dt><dd>All exports valid</dd></div></dl>
+  <nav><a href="outputs/flow/03_complex_website_traffic.png">PNG</a> · <a href="outputs/flow/03_complex_website_traffic.svg">SVG</a> · <a href="outputs/flow/03_complex_website_traffic.pdf">PDF</a></nav>
+</article></div></section>
+<section><h2>Hierarchy</h2><div class="grid"><article class="card">
+  <div class="card-head"><span class="number">04</span>
+    <span class="status current">Current run passed</span></div>
+  <h3>Company Budget Treemap</h3>
+  <p class="description">Synthetic department and subdepartment budget allocation.</p>
+  <a class="preview" href="outputs/hierarchy/04_company_budget_treemap.png"><img src="outputs/hierarchy/04_company_budget_treemap.png" alt="Company Budget Treemap PNG preview" loading="lazy"></a>
+  <dl><div><dt>Engine</dt><dd>Hierarchy</dd></div>
+      <div><dt>Data</dt><dd>Synthetic data</dd></div>
+      <div><dt>Last successful render</dt><dd>2026-12-23 08:20:35 UTC</dd></div>
+      <div><dt>Artifacts</dt><dd>All exports valid</dd></div></dl>
+  <nav><a href="outputs/hierarchy/04_company_budget_treemap.png">PNG</a> · <a href="outputs/hierarchy/04_company_budget_treemap.svg">SVG</a> · <a href="outputs/hierarchy/04_company_budget_treemap.pdf">PDF</a></nav>
+</article>
+<article class="card">
+  <div class="card-head"><span class="number">05</span>
+    <span class="status current">Current run passed</span></div>
+  <h3>Computer Storage Treemap</h3>
+  <p class="description">Synthetic storage allocation with a dominant category and tiny leaves.</p>
+  <a class="preview" href="outputs/hierarchy/05_computer_storage_treemap.png"><img src="outputs/hierarchy/05_computer_storage_treemap.png" alt="Computer Storage Treemap PNG preview" loading="lazy"></a>
+  <dl><div><dt>Engine</dt><dd>Hierarchy</dd></div>
+      <div><dt>Data</dt><dd>Synthetic data</dd></div>
+      <div><dt>Last successful render</dt><dd>2026-12-23 08:20:36 UTC</dd></div>
+      <div><dt>Artifacts</dt><dd>All exports valid</dd></div></dl>
+  <nav><a href="outputs/hierarchy/05_computer_storage_treemap.png">PNG</a> · <a href="outputs/hierarchy/05_computer_storage_treemap.svg">SVG</a> · <a href="outputs/hierarchy/05_computer_storage_treemap.pdf">PDF</a></nav>
+</article>
+<article class="card">
+  <div class="card-head"><span class="number">06</span>
+    <span class="status current">Current run passed</span></div>
+  <h3>Organization Sunburst</h3>
+  <p class="description">Synthetic multi-level organization with varied branch sizes.</p>
+  <a class="preview" href="outputs/hierarchy/06_organization_sunburst.png"><img src="outputs/hierarchy/06_organization_sunburst.png" alt="Organization Sunburst PNG preview" loading="lazy"></a>
+  <dl><div><dt>Engine</dt><dd>Hierarchy</dd></div>
+      <div><dt>Data</dt><dd>Synthetic data</dd></div>
+      <div><dt>Last successful render</dt><dd>2026-12-23 08:20:37 UTC</dd></div>
+      <div><dt>Artifacts</dt><dd>All exports valid</dd></div></dl>
+  <nav><a href="outputs/hierarchy/06_organization_sunburst.png">PNG</a> · <a href="outputs/hierarchy/06_organization_sunburst.svg">SVG</a> · <a href="outputs/hierarchy/06_organization_sunburst.pdf">PDF</a></nav>
+</article>
+<article class="card">
+  <div class="card-head"><span class="number">07</span>
+    <span class="status current">Current run passed</span></div>
+  <h3>Product Portfolio Sunburst</h3>
+  <p class="description">Synthetic division/category/product revenue with long labels.</p>
+  <a class="preview" href="outputs/hierarchy/07_product_portfolio_sunburst.png"><img src="outputs/hierarchy/07_product_portfolio_sunburst.png" alt="Product Portfolio Sunburst PNG preview" loading="lazy"></a>
+  <dl><div><dt>Engine</dt><dd>Hierarchy</dd></div>
+      <div><dt>Data</dt><dd>Synthetic data</dd></div>
+      <div><dt>Last successful render</dt><dd>2026-12-23 08:20:37 UTC</dd></div>
+      <div><dt>Artifacts</dt><dd>All exports valid</dd></div></dl>
+  <nav><a href="outputs/hierarchy/07_product_portfolio_sunburst.png">PNG</a> · <a href="outputs/hierarchy/07_product_portfolio_sunburst.svg">SVG</a> · <a href="outputs/hierarchy/07_product_portfolio_sunburst.pdf">PDF</a></nav>
+</article></div></section>
+<section><h2>Geographic</h2><div class="grid"><article class="card">
+  <div class="card-head"><span class="number">08</span>
+    <span class="status current">Current run passed</span></div>
+  <h3>India State-wise Indicator</h3>
+  <p class="description">Synthetic numeric indicator covering all 36 supported state/UT geometries.</p>
+  <a class="preview" href="outputs/geographic/08_india_state_wise_indicator.png"><img src="outputs/geographic/08_india_state_wise_indicator.png" alt="India State-wise Indicator PNG preview" loading="lazy"></a>
+  <dl><div><dt>Engine</dt><dd>Geographic</dd></div>
+      <div><dt>Data</dt><dd>Synthetic data</dd></div>
+      <div><dt>Last successful render</dt><dd>2026-12-23 08:20:41 UTC</dd></div>
+      <div><dt>Artifacts</dt><dd>All exports valid</dd></div></dl>
+  <nav><a href="outputs/geographic/08_india_state_wise_indicator.png">PNG</a> · <a href="outputs/geographic/08_india_state_wise_indicator.svg">SVG</a> · <a href="outputs/geographic/08_india_state_wise_indicator.pdf">PDF</a></nav>
+</article>
+<article class="card">
+  <div class="card-head"><span class="number">09</span>
+    <span class="status current">Current run passed</span></div>
+  <h3>India Regional Categories</h3>
+  <p class="description">Fictional state classifications testing deterministic category colors.</p>
+  <a class="preview" href="outputs/geographic/09_india_regional_categories.png"><img src="outputs/geographic/09_india_regional_categories.png" alt="India Regional Categories PNG preview" loading="lazy"></a>
+  <dl><div><dt>Engine</dt><dd>Geographic</dd></div>
+      <div><dt>Data</dt><dd>Synthetic data</dd></div>
+      <div><dt>Last successful render</dt><dd>2026-12-23 08:20:44 UTC</dd></div>
+      <div><dt>Artifacts</dt><dd>All exports valid</dd></div></dl>
+  <nav><a href="outputs/geographic/09_india_regional_categories.png">PNG</a> · <a href="outputs/geographic/09_india_regional_categories.svg">SVG</a> · <a href="outputs/geographic/09_india_regional_categories.pdf">PDF</a></nav>
+</article>
+<article class="card">
+  <div class="card-head"><span class="number">10</span>
+    <span class="status current">Current run passed</span></div>
+  <h3>Geographic Edge Cases</h3>
+  <p class="description">Synthetic zeros, missing regions, an outlier, and widely varying values.</p>
+  <a class="preview" href="outputs/geographic/10_geographic_edge_cases.png"><img src="outputs/geographic/10_geographic_edge_cases.png" alt="Geographic Edge Cases PNG preview" loading="lazy"></a>
+  <dl><div><dt>Engine</dt><dd>Geographic</dd></div>
+      <div><dt>Data</dt><dd>Synthetic data</dd></div>
+      <div><dt>Last successful render</dt><dd>2026-12-23 08:20:46 UTC</dd></div>
+      <div><dt>Artifacts</dt><dd>All exports valid</dd></div></dl>
+  <nav><a href="outputs/geographic/10_geographic_edge_cases.png">PNG</a> · <a href="outputs/geographic/10_geographic_edge_cases.svg">SVG</a> · <a href="outputs/geographic/10_geographic_edge_cases.pdf">PDF</a></nav>
+</article></div></section></main>
+<footer>Static local gallery · no server or external assets required.</footer></body></html>

@@ -1,0 +1,21 @@
+{
+  "title": "Synthetic state opportunity index",
+  "subtitle": "All 36 supported states and union territories · not observed statistics",
+  "source": "Synthetic playground data · generated deterministically for Pix testing",
+  "unit": "index",
+  "synthetic": true,
+  "kind": "numeric",
+  "options": {"theme": "editorial", "figsize": [10, 9]},
+  "values": {
+    "Andaman and Nicobar Islands": 18, "Andhra Pradesh": 35, "Arunachal Pradesh": 52,
+    "Assam": 69, "Bihar": 86, "Chandigarh": 20, "Chhattisgarh": 37,
+    "Dadra and Nagar Haveli and Daman and Diu": 54, "Delhi": 71, "Goa": 88,
+    "Gujarat": 22, "Haryana": 56, "Himachal Pradesh": 73, "Jammu and Kashmir": 90,
+    "Jharkhand": 24, "Karnataka": 41, "Kerala": 58, "Ladakh": 75,
+    "Lakshadweep": 92, "Madhya Pradesh": 26, "Maharashtra": 43, "Manipur": 60,
+    "Meghalaya": 77, "Mizoram": 94, "Nagaland": 28, "Odisha": 45,
+    "Puducherry": 62, "Punjab": 79, "Rajasthan": 96, "Sikkim": 30,
+    "Tamil Nadu": 47, "Telangana": 64, "Tripura": 81, "Uttar Pradesh": 98,
+    "Uttarakhand": 32, "West Bengal": 49
+  }
+}

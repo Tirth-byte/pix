@@ -1,0 +1,21 @@
+{
+  "title": "Electricity from generation to demand",
+  "subtitle": "Synthetic daily energy distribution · gigawatt-hours",
+  "source": "Synthetic playground data",
+  "unit": "GWh",
+  "synthetic": true,
+  "value_format": "{:,.0f} GWh",
+  "options": {"theme": "midnight", "color_by": "source", "figsize": [13, 7]},
+  "edges": [
+    {"source": "Solar generation", "target": "National grid", "value": 32},
+    {"source": "Wind generation", "target": "National grid", "value": 27},
+    {"source": "Hydro generation", "target": "National grid", "value": 21},
+    {"source": "Thermal generation", "target": "National grid", "value": 40},
+    {"source": "National grid", "target": "Transmission network", "value": 116},
+    {"source": "National grid", "target": "Grid losses", "value": 4},
+    {"source": "Transmission network", "target": "Residential demand", "value": 46},
+    {"source": "Transmission network", "target": "Industrial demand", "value": 39},
+    {"source": "Transmission network", "target": "Commercial demand", "value": 22},
+    {"source": "Transmission network", "target": "Agricultural demand", "value": 9}
+  ]
+}

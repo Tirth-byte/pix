@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
+*.log
+outputs/
+playground/outputs/
+
+# --- Frontier (auto-generated, do not edit this block) ---
+# Frontier runtime state
+.frontier/
+# --- /Frontier ---

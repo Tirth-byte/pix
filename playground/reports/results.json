@@ -1,0 +1,393 @@
+{
+  "generated_at": "2026-12-23T08:20:46.531247+00:00",
+  "run_id": "2026-12-23T08:20:33.509821+00:00",
+  "environment": {
+    "Pix": "0.3.0",
+    "Python": "3.12.16",
+    "Matplotlib": "3.11.2",
+    "Platform": "macOS-27.0-arm64-arm-64bit",
+    "Executable": "python"
+  },
+  "results": [
+    {
+      "id": "01",
+      "run_id": "2026-12-23T08:20:33.509821+00:00",
+      "executed_at": "2026-12-23T08:20:33.510210+00:00",
+      "completed_at": "2026-12-23T08:20:33.832194+00:00",
+      "scenario": "Business Revenue Flow",
+      "engine": "flow",
+      "status": "passed",
+      "dataset": "datasets/scenario_01_business_revenue.json",
+      "dataset_size": 5,
+      "dataset_source": "Synthetic playground data",
+      "synthetic": true,
+      "unit": "USD millions",
+      "description": "Synthetic annual revenue allocation with multiple outgoing branches.",
+      "render_seconds": 0.2865,
+      "repeat_seconds": 0.0314,
+      "file_sizes": {
+        "png": 128247,
+        "svg": 42141,
+        "pdf": 23788
+      },
+      "warnings": [],
+      "checks": [
+        "5 aggregated edges preserved",
+        "6 nodes rendered",
+        "14 visible text bounds inspected",
+        "repeat-run layout/data signature matched"
+      ],
+      "visual_issues": "No material visual issue at normal viewing size.",
+      "visual_severity": "none",
+      "exception": null,
+      "traceback": null,
+      "outputs": {
+        "png": "outputs/flow/01_business_revenue_flow.png",
+        "svg": "outputs/flow/01_business_revenue_flow.svg",
+        "pdf": "outputs/flow/01_business_revenue_flow.pdf"
+      }
+    },
+    {
+      "id": "02",
+      "run_id": "2026-12-23T08:20:33.509821+00:00",
+      "executed_at": "2026-12-23T08:20:33.832578+00:00",
+      "completed_at": "2026-12-23T08:20:34.061914+00:00",
+      "scenario": "Energy Distribution",
+      "engine": "flow",
+      "status": "passed",
+      "dataset": "datasets/scenario_02_energy_distribution.json",
+      "dataset_size": 10,
+      "dataset_source": "Synthetic playground data",
+      "synthetic": true,
+      "unit": "GWh",
+      "description": "Synthetic multi-stage electricity generation, transmission, and consumption.",
+      "render_seconds": 0.1805,
+      "repeat_seconds": 0.0452,
+      "file_sizes": {
+        "png": 213472,
+        "svg": 62034,
+        "pdf": 24940
+      },
+      "warnings": [],
+      "checks": [
+        "10 aggregated edges preserved",
+        "11 nodes rendered",
+        "24 visible text bounds inspected",
+        "repeat-run layout/data signature matched"
+      ],
+      "visual_issues": "No clipping or collisions observed; internal node backplates remain readable on the midnight theme.",
+      "visual_severity": "none",
+      "exception": null,
+      "traceback": null,
+      "outputs": {
+        "png": "outputs/flow/02_energy_distribution.png",
+        "svg": "outputs/flow/02_energy_distribution.svg",
+        "pdf": "outputs/flow/02_energy_distribution.pdf"
+      }
+    },
+    {
+      "id": "03",
+      "run_id": "2026-12-23T08:20:33.509821+00:00",
+      "executed_at": "2026-12-23T08:20:34.062857+00:00",
+      "completed_at": "2026-12-23T08:20:34.367936+00:00",
+      "scenario": "Complex Website Traffic",
+      "engine": "flow",
+      "status": "passed",
+      "dataset": "datasets/scenario_03_website_traffic.json",
+      "dataset_size": 18,
+      "dataset_source": "Synthetic playground data",
+      "synthetic": true,
+      "unit": "sessions",
+      "description": "Synthetic acquisition-to-page-to-conversion traffic with unequal routes.",
+      "render_seconds": 0.2476,
+      "repeat_seconds": 0.0539,
+      "file_sizes": {
+        "png": 347845,
+        "svg": 76846,
+        "pdf": 28014
+      },
+      "warnings": [],
+      "checks": [
+        "18 aggregated edges preserved",
+        "15 nodes rendered",
+        "32 visible text bounds inspected",
+        "repeat-run layout/data signature matched"
+      ],
+      "visual_issues": "Dense by design, but labels, values, and node boundaries remain readable at normal viewing size.",
+      "visual_severity": "none",
+      "exception": null,
+      "traceback": null,
+      "outputs": {
+        "png": "outputs/flow/03_complex_website_traffic.png",
+        "svg": "outputs/flow/03_complex_website_traffic.svg",
+        "pdf": "outputs/flow/03_complex_website_traffic.pdf"
+      }
+    },
+    {
+      "id": "04",
+      "run_id": "2026-12-23T08:20:33.509821+00:00",
+      "executed_at": "2026-12-23T08:20:34.368334+00:00",
+      "completed_at": "2026-12-23T08:20:35.394671+00:00",
+      "scenario": "Company Budget Treemap",
+      "engine": "hierarchy",
+      "status": "passed",
+      "dataset": "datasets/scenario_04_company_budget.json",
+      "dataset_size": 13,
+      "dataset_source": "Synthetic playground data",
+      "synthetic": true,
+      "unit": "USD millions",
+      "description": "Synthetic department and subdepartment budget allocation.",
+      "render_seconds": 0.665,
+      "repeat_seconds": 0.3577,
+      "file_sizes": {
+        "png": 240058,
+        "svg": 95778,
+        "pdf": 50129
+      },
+      "warnings": [],
+      "checks": [
+        "9 leaf values preserved",
+        "root total 146 reconciles",
+        "23 visible text bounds inspected",
+        "repeat-run layout/data signature matched"
+      ],
+      "visual_issues": "No material visual issue; parent summaries and leaf labels remain legible and inside the chart.",
+      "visual_severity": "none",
+      "exception": null,
+      "traceback": null,
+      "outputs": {
+        "png": "outputs/hierarchy/04_company_budget_treemap.png",
+        "svg": "outputs/hierarchy/04_company_budget_treemap.svg",
+        "pdf": "outputs/hierarchy/04_company_budget_treemap.pdf"
+      }
+    },
+    {
+      "id": "05",
+      "run_id": "2026-12-23T08:20:33.509821+00:00",
+      "executed_at": "2026-12-23T08:20:35.395062+00:00",
+      "completed_at": "2026-12-23T08:20:36.386872+00:00",
+      "scenario": "Computer Storage Treemap",
+      "engine": "hierarchy",
+      "status": "passed",
+      "dataset": "datasets/scenario_05_computer_storage.json",
+      "dataset_size": 17,
+      "dataset_source": "Synthetic playground data",
+      "synthetic": true,
+      "unit": "GB",
+      "description": "Synthetic storage allocation with a dominant category and tiny leaves.",
+      "render_seconds": 0.6445,
+      "repeat_seconds": 0.3436,
+      "file_sizes": {
+        "png": 200708,
+        "svg": 91692,
+        "pdf": 49055
+      },
+      "warnings": [],
+      "checks": [
+        "12 leaf values preserved",
+        "root total 1888 reconciles",
+        "19 visible text bounds inspected",
+        "repeat-run layout/data signature matched"
+      ],
+      "visual_issues": "Tiny skewed tiles correctly suppress text; no clipping or forced unreadable labels observed.",
+      "visual_severity": "none",
+      "exception": null,
+      "traceback": null,
+      "outputs": {
+        "png": "outputs/hierarchy/05_computer_storage_treemap.png",
+        "svg": "outputs/hierarchy/05_computer_storage_treemap.svg",
+        "pdf": "outputs/hierarchy/05_computer_storage_treemap.pdf"
+      }
+    },
+    {
+      "id": "06",
+      "run_id": "2026-12-23T08:20:33.509821+00:00",
+      "executed_at": "2026-12-23T08:20:36.387305+00:00",
+      "completed_at": "2026-12-23T08:20:37.103804+00:00",
+      "scenario": "Organization Sunburst",
+      "engine": "hierarchy",
+      "status": "passed",
+      "dataset": "datasets/scenario_06_organization.json",
+      "dataset_size": 22,
+      "dataset_source": "Synthetic playground data",
+      "synthetic": true,
+      "unit": "employees",
+      "description": "Synthetic multi-level organization with varied branch sizes.",
+      "render_seconds": 0.4996,
+      "repeat_seconds": 0.2132,
+      "file_sizes": {
+        "png": 456632,
+        "svg": 103383,
+        "pdf": 53532
+      },
+      "warnings": [],
+      "checks": [
+        "13 leaf values preserved",
+        "root total 260 reconciles",
+        "21 visible text bounds inspected",
+        "repeat-run layout/data signature matched"
+      ],
+      "visual_issues": "No material visual issue; center hierarchy, rotated labels, and the external callout are readable.",
+      "visual_severity": "none",
+      "exception": null,
+      "traceback": null,
+      "outputs": {
+        "png": "outputs/hierarchy/06_organization_sunburst.png",
+        "svg": "outputs/hierarchy/06_organization_sunburst.svg",
+        "pdf": "outputs/hierarchy/06_organization_sunburst.pdf"
+      }
+    },
+    {
+      "id": "07",
+      "run_id": "2026-12-23T08:20:33.509821+00:00",
+      "executed_at": "2026-12-23T08:20:37.104229+00:00",
+      "completed_at": "2026-12-23T08:20:37.700265+00:00",
+      "scenario": "Product Portfolio Sunburst",
+      "engine": "hierarchy",
+      "status": "passed",
+      "dataset": "datasets/scenario_07_product_portfolio.json",
+      "dataset_size": 22,
+      "dataset_source": "Synthetic playground data",
+      "synthetic": true,
+      "unit": "USD millions",
+      "description": "Synthetic division/category/product revenue with long labels.",
+      "render_seconds": 0.4254,
+      "repeat_seconds": 0.1669,
+      "file_sizes": {
+        "png": 455076,
+        "svg": 100639,
+        "pdf": 52697
+      },
+      "warnings": [],
+      "checks": [
+        "12 leaf values preserved",
+        "root total 560 reconciles",
+        "12 visible text bounds inspected",
+        "repeat-run layout/data signature matched"
+      ],
+      "visual_issues": "Long-name labels are selectively suppressed or called out without visible clipping.",
+      "visual_severity": "none",
+      "exception": null,
+      "traceback": null,
+      "outputs": {
+        "png": "outputs/hierarchy/07_product_portfolio_sunburst.png",
+        "svg": "outputs/hierarchy/07_product_portfolio_sunburst.svg",
+        "pdf": "outputs/hierarchy/07_product_portfolio_sunburst.pdf"
+      }
+    },
+    {
+      "id": "08",
+      "run_id": "2026-12-23T08:20:33.509821+00:00",
+      "executed_at": "2026-12-23T08:20:37.700683+00:00",
+      "completed_at": "2026-12-23T08:20:41.173528+00:00",
+      "scenario": "India State-wise Indicator",
+      "engine": "geographic",
+      "status": "passed",
+      "dataset": "datasets/scenario_08_india_indicator.json",
+      "dataset_size": 36,
+      "dataset_source": "Synthetic playground data \u00b7 generated deterministically for Pix testing",
+      "synthetic": true,
+      "unit": "index",
+      "description": "Synthetic numeric indicator covering all 36 supported state/UT geometries.",
+      "render_seconds": 2.0787,
+      "repeat_seconds": 1.3904,
+      "file_sizes": {
+        "png": 579554,
+        "svg": 3463142,
+        "pdf": 1218940
+      },
+      "warnings": [],
+      "checks": [
+        "36 supplied values preserved",
+        "36 valid geographic units rendered",
+        "60 visible text bounds inspected",
+        "repeat-run layout/data signature matched"
+      ],
+      "visual_issues": "Map labels, northeast callouts, legend, and source notes are readable without collisions.",
+      "visual_severity": "none",
+      "exception": null,
+      "traceback": null,
+      "outputs": {
+        "png": "outputs/geographic/08_india_state_wise_indicator.png",
+        "svg": "outputs/geographic/08_india_state_wise_indicator.svg",
+        "pdf": "outputs/geographic/08_india_state_wise_indicator.pdf"
+      }
+    },
+    {
+      "id": "09",
+      "run_id": "2026-12-23T08:20:33.509821+00:00",
+      "executed_at": "2026-12-23T08:20:41.173964+00:00",
+      "completed_at": "2026-12-23T08:20:44.431274+00:00",
+      "scenario": "India Regional Categories",
+      "engine": "geographic",
+      "status": "passed",
+      "dataset": "datasets/scenario_09_india_categories.json",
+      "dataset_size": 36,
+      "dataset_source": "Synthetic playground data \u00b7 categories are fictional",
+      "synthetic": true,
+      "unit": null,
+      "description": "Fictional state classifications testing deterministic category colors.",
+      "render_seconds": 1.8715,
+      "repeat_seconds": 1.3822,
+      "file_sizes": {
+        "png": 551523,
+        "svg": 3369142,
+        "pdf": 1184824
+      },
+      "warnings": [],
+      "checks": [
+        "36 supplied values preserved",
+        "36 valid geographic units rendered",
+        "38 visible text bounds inspected",
+        "repeat-run layout/data signature matched"
+      ],
+      "visual_issues": "No material visual issue; all 9 categories use distinct swatches and all 9 callouts and leader lines sit cleanly separated from the Category legend across PNG, SVG, and PDF on both Editorial and Midnight themes.",
+      "visual_severity": "none",
+      "exception": null,
+      "traceback": null,
+      "outputs": {
+        "png": "outputs/geographic/09_india_regional_categories.png",
+        "svg": "outputs/geographic/09_india_regional_categories.svg",
+        "pdf": "outputs/geographic/09_india_regional_categories.pdf"
+      }
+    },
+    {
+      "id": "10",
+      "run_id": "2026-12-23T08:20:33.509821+00:00",
+      "executed_at": "2026-12-23T08:20:44.432157+00:00",
+      "completed_at": "2026-12-23T08:20:46.531154+00:00",
+      "scenario": "Geographic Edge Cases",
+      "engine": "geographic",
+      "status": "passed",
+      "dataset": "datasets/scenario_10_geographic_edges.json",
+      "dataset_size": 11,
+      "dataset_source": "Synthetic playground data \u00b7 no factual interpretation",
+      "synthetic": true,
+      "unit": "test units",
+      "description": "Synthetic zeros, missing regions, an outlier, and widely varying values.",
+      "render_seconds": 1.2728,
+      "repeat_seconds": 0.8226,
+      "file_sizes": {
+        "png": 442286,
+        "svg": 3193502,
+        "pdf": 1149494
+      },
+      "warnings": [],
+      "checks": [
+        "11 supplied values preserved",
+        "36 valid geographic units rendered",
+        "28 visible text bounds inspected",
+        "repeat-run layout/data signature matched"
+      ],
+      "visual_issues": "Zeros, missing regions, small values, and the outlier remain visually distinguishable; callouts are unclipped.",
+      "visual_severity": "none",
+      "exception": null,
+      "traceback": null,
+      "outputs": {
+        "png": "outputs/geographic/10_geographic_edge_cases.png",
+        "svg": "outputs/geographic/10_geographic_edge_cases.svg",
+        "pdf": "outputs/geographic/10_geographic_edge_cases.pdf"
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "06",
+  "scenario": "Organization Sunburst",
+  "engine": "hierarchy",
+  "last_attempt": {
+    "id": "06",
+    "run_id": "2026-12-23T08:20:33.509821+00:00",
+    "executed_at": "2026-12-23T08:20:36.387305+00:00",
+    "completed_at": "2026-12-23T08:20:37.103804+00:00",
+    "scenario": "Organization Sunburst",
+    "engine": "hierarchy",
+    "status": "passed",
+    "dataset": "datasets/scenario_06_organization.json",
+    "dataset_size": 22,
+    "dataset_source": "Synthetic playground data",
+    "synthetic": true,
+    "unit": "employees",
+    "description": "Synthetic multi-level organization with varied branch sizes.",
+    "render_seconds": 0.4996,
+    "repeat_seconds": 0.2132,
+    "file_sizes": {
+      "png": 456632,
+      "svg": 103383,
+      "pdf": 53532
+    },
+    "warnings": [],
+    "checks": [
+      "13 leaf values preserved",
+      "root total 260 reconciles",
+      "21 visible text bounds inspected",
+      "repeat-run layout/data signature matched"
+    ],
+    "visual_issues": "No material visual issue; center hierarchy, rotated labels, and the external callout are readable.",
+    "visual_severity": "none",
+    "exception": null,
+    "traceback": null,
+    "outputs": {
+      "png": "outputs/hierarchy/06_organization_sunburst.png",
+      "svg": "outputs/hierarchy/06_organization_sunburst.svg",
+      "pdf": "outputs/hierarchy/06_organization_sunburst.pdf"
+    }
+  },
+  "last_success": {
+    "id": "06",
+    "run_id": "2026-12-23T08:20:33.509821+00:00",
+    "executed_at": "2026-12-23T08:20:36.387305+00:00",
+    "completed_at": "2026-12-23T08:20:37.103804+00:00",
+    "scenario": "Organization Sunburst",
+    "engine": "hierarchy",
+    "status": "passed",
+    "dataset": "datasets/scenario_06_organization.json",
+    "dataset_size": 22,
+    "dataset_source": "Synthetic playground data",
+    "synthetic": true,
+    "unit": "employees",
+    "description": "Synthetic multi-level organization with varied branch sizes.",
+    "render_seconds": 0.4996,
+    "repeat_seconds": 0.2132,
+    "file_sizes": {
+      "png": 456632,
+      "svg": 103383,
+      "pdf": 53532
+    },
+    "warnings": [],
+    "checks": [
+      "13 leaf values preserved",
+      "root total 260 reconciles",
+      "21 visible text bounds inspected",
+      "repeat-run layout/data signature matched"
+    ],
+    "visual_issues": "No material visual issue; center hierarchy, rotated labels, and the external callout are readable.",
+    "visual_severity": "none",
+    "exception": null,
+    "traceback": null,
+    "outputs": {
+      "png": "outputs/hierarchy/06_organization_sunburst.png",
+      "svg": "outputs/hierarchy/06_organization_sunburst.svg",
+      "pdf": "outputs/hierarchy/06_organization_sunburst.pdf"
+    }
+  }
+}

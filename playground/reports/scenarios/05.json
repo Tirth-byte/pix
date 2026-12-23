@@ -1,0 +1,81 @@
+{
+  "id": "05",
+  "scenario": "Computer Storage Treemap",
+  "engine": "hierarchy",
+  "last_attempt": {
+    "id": "05",
+    "run_id": "2026-12-23T08:20:33.509821+00:00",
+    "executed_at": "2026-12-23T08:20:35.395062+00:00",
+    "completed_at": "2026-12-23T08:20:36.386872+00:00",
+    "scenario": "Computer Storage Treemap",
+    "engine": "hierarchy",
+    "status": "passed",
+    "dataset": "datasets/scenario_05_computer_storage.json",
+    "dataset_size": 17,
+    "dataset_source": "Synthetic playground data",
+    "synthetic": true,
+    "unit": "GB",
+    "description": "Synthetic storage allocation with a dominant category and tiny leaves.",
+    "render_seconds": 0.6445,
+    "repeat_seconds": 0.3436,
+    "file_sizes": {
+      "png": 200708,
+      "svg": 91692,
+      "pdf": 49055
+    },
+    "warnings": [],
+    "checks": [
+      "12 leaf values preserved",
+      "root total 1888 reconciles",
+      "19 visible text bounds inspected",
+      "repeat-run layout/data signature matched"
+    ],
+    "visual_issues": "Tiny skewed tiles correctly suppress text; no clipping or forced unreadable labels observed.",
+    "visual_severity": "none",
+    "exception": null,
+    "traceback": null,
+    "outputs": {
+      "png": "outputs/hierarchy/05_computer_storage_treemap.png",
+      "svg": "outputs/hierarchy/05_computer_storage_treemap.svg",
+      "pdf": "outputs/hierarchy/05_computer_storage_treemap.pdf"
+    }
+  },
+  "last_success": {
+    "id": "05",
+    "run_id": "2026-12-23T08:20:33.509821+00:00",
+    "executed_at": "2026-12-23T08:20:35.395062+00:00",
+    "completed_at": "2026-12-23T08:20:36.386872+00:00",
+    "scenario": "Computer Storage Treemap",
+    "engine": "hierarchy",
+    "status": "passed",
+    "dataset": "datasets/scenario_05_computer_storage.json",
+    "dataset_size": 17,
+    "dataset_source": "Synthetic playground data",
+    "synthetic": true,
+    "unit": "GB",
+    "description": "Synthetic storage allocation with a dominant category and tiny leaves.",
+    "render_seconds": 0.6445,
+    "repeat_seconds": 0.3436,
+    "file_sizes": {
+      "png": 200708,
+      "svg": 91692,
+      "pdf": 49055
+    },
+    "warnings": [],
+    "checks": [
+      "12 leaf values preserved",
+      "root total 1888 reconciles",
+      "19 visible text bounds inspected",
+      "repeat-run layout/data signature matched"
+    ],
+    "visual_issues": "Tiny skewed tiles correctly suppress text; no clipping or forced unreadable labels observed.",
+    "visual_severity": "none",
+    "exception": null,
+    "traceback": null,
+    "outputs": {
+      "png": "outputs/hierarchy/05_computer_storage_treemap.png",
+      "svg": "outputs/hierarchy/05_computer_storage_treemap.svg",
+      "pdf": "outputs/hierarchy/05_computer_storage_treemap.pdf"
+    }
+  }
+}

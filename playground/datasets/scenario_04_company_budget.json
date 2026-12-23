@@ -1,0 +1,25 @@
+{
+  "title": "Company operating budget",
+  "subtitle": "Fictional FY2027 allocation · synthetic USD millions",
+  "source": "Synthetic playground data",
+  "unit": "USD millions",
+  "synthetic": true,
+  "chart_type": "treemap",
+  "value_format": "${:,.0f}M",
+  "options": {"theme": "editorial", "presentation": "editorial", "figsize": [12, 7.4]},
+  "nodes": [
+    {"id": "company", "parent": null, "label": "Meridian Works", "value": 0},
+    {"id": "product", "parent": "company", "label": "Product & Engineering", "value": 0},
+    {"id": "commercial", "parent": "company", "label": "Commercial", "value": 0},
+    {"id": "operations", "parent": "company", "label": "Operations", "value": 0},
+    {"id": "platform", "parent": "product", "label": "Platform Engineering", "value": 38},
+    {"id": "applications", "parent": "product", "label": "Applications", "value": 24},
+    {"id": "research", "parent": "product", "label": "Research", "value": 11},
+    {"id": "sales", "parent": "commercial", "label": "Enterprise Sales", "value": 22},
+    {"id": "marketing", "parent": "commercial", "label": "Marketing", "value": 15},
+    {"id": "success", "parent": "commercial", "label": "Customer Success", "value": 13},
+    {"id": "people", "parent": "operations", "label": "People Operations", "value": 9},
+    {"id": "finance", "parent": "operations", "label": "Finance & Legal", "value": 8},
+    {"id": "facilities", "parent": "operations", "label": "Facilities", "value": 6}
+  ]
+}

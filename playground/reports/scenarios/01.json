@@ -1,0 +1,81 @@
+{
+  "id": "01",
+  "scenario": "Business Revenue Flow",
+  "engine": "flow",
+  "last_attempt": {
+    "id": "01",
+    "run_id": "2026-12-23T08:20:33.509821+00:00",
+    "executed_at": "2026-12-23T08:20:33.510210+00:00",
+    "completed_at": "2026-12-23T08:20:33.832194+00:00",
+    "scenario": "Business Revenue Flow",
+    "engine": "flow",
+    "status": "passed",
+    "dataset": "datasets/scenario_01_business_revenue.json",
+    "dataset_size": 5,
+    "dataset_source": "Synthetic playground data",
+    "synthetic": true,
+    "unit": "USD millions",
+    "description": "Synthetic annual revenue allocation with multiple outgoing branches.",
+    "render_seconds": 0.2865,
+    "repeat_seconds": 0.0314,
+    "file_sizes": {
+      "png": 128247,
+      "svg": 42141,
+      "pdf": 23788
+    },
+    "warnings": [],
+    "checks": [
+      "5 aggregated edges preserved",
+      "6 nodes rendered",
+      "14 visible text bounds inspected",
+      "repeat-run layout/data signature matched"
+    ],
+    "visual_issues": "No material visual issue at normal viewing size.",
+    "visual_severity": "none",
+    "exception": null,
+    "traceback": null,
+    "outputs": {
+      "png": "outputs/flow/01_business_revenue_flow.png",
+      "svg": "outputs/flow/01_business_revenue_flow.svg",
+      "pdf": "outputs/flow/01_business_revenue_flow.pdf"
+    }
+  },
+  "last_success": {
+    "id": "01",
+    "run_id": "2026-12-23T08:20:33.509821+00:00",
+    "executed_at": "2026-12-23T08:20:33.510210+00:00",
+    "completed_at": "2026-12-23T08:20:33.832194+00:00",
+    "scenario": "Business Revenue Flow",
+    "engine": "flow",
+    "status": "passed",
+    "dataset": "datasets/scenario_01_business_revenue.json",
+    "dataset_size": 5,
+    "dataset_source": "Synthetic playground data",
+    "synthetic": true,
+    "unit": "USD millions",
+    "description": "Synthetic annual revenue allocation with multiple outgoing branches.",
+    "render_seconds": 0.2865,
+    "repeat_seconds": 0.0314,
+    "file_sizes": {
+      "png": 128247,
+      "svg": 42141,
+      "pdf": 23788
+    },
+    "warnings": [],
+    "checks": [
+      "5 aggregated edges preserved",
+      "6 nodes rendered",
+      "14 visible text bounds inspected",
+      "repeat-run layout/data signature matched"
+    ],
+    "visual_issues": "No material visual issue at normal viewing size.",
+    "visual_severity": "none",
+    "exception": null,
+    "traceback": null,
+    "outputs": {
+      "png": "outputs/flow/01_business_revenue_flow.png",
+      "svg": "outputs/flow/01_business_revenue_flow.svg",
+      "pdf": "outputs/flow/01_business_revenue_flow.pdf"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "08",
+  "scenario": "India State-wise Indicator",
+  "engine": "geographic",
+  "last_attempt": {
+    "id": "08",
+    "run_id": "2026-12-23T08:20:33.509821+00:00",
+    "executed_at": "2026-12-23T08:20:37.700683+00:00",
+    "completed_at": "2026-12-23T08:20:41.173528+00:00",
+    "scenario": "India State-wise Indicator",
+    "engine": "geographic",
+    "status": "passed",
+    "dataset": "datasets/scenario_08_india_indicator.json",
+    "dataset_size": 36,
+    "dataset_source": "Synthetic playground data \u00b7 generated deterministically for Pix testing",
+    "synthetic": true,
+    "unit": "index",
+    "description": "Synthetic numeric indicator covering all 36 supported state/UT geometries.",
+    "render_seconds": 2.0787,
+    "repeat_seconds": 1.3904,
+    "file_sizes": {
+      "png": 579554,
+      "svg": 3463142,
+      "pdf": 1218940
+    },
+    "warnings": [],
+    "checks": [
+      "36 supplied values preserved",
+      "36 valid geographic units rendered",
+      "60 visible text bounds inspected",
+      "repeat-run layout/data signature matched"
+    ],
+    "visual_issues": "Map labels, northeast callouts, legend, and source notes are readable without collisions.",
+    "visual_severity": "none",
+    "exception": null,
+    "traceback": null,
+    "outputs": {
+      "png": "outputs/geographic/08_india_state_wise_indicator.png",
+      "svg": "outputs/geographic/08_india_state_wise_indicator.svg",
+      "pdf": "outputs/geographic/08_india_state_wise_indicator.pdf"
+    }
+  },
+  "last_success": {
+    "id": "08",
+    "run_id": "2026-12-23T08:20:33.509821+00:00",
+    "executed_at": "2026-12-23T08:20:37.700683+00:00",
+    "completed_at": "2026-12-23T08:20:41.173528+00:00",
+    "scenario": "India State-wise Indicator",
+    "engine": "geographic",
+    "status": "passed",
+    "dataset": "datasets/scenario_08_india_indicator.json",
+    "dataset_size": 36,
+    "dataset_source": "Synthetic playground data \u00b7 generated deterministically for Pix testing",
+    "synthetic": true,
+    "unit": "index",
+    "description": "Synthetic numeric indicator covering all 36 supported state/UT geometries.",
+    "render_seconds": 2.0787,
+    "repeat_seconds": 1.3904,
+    "file_sizes": {
+      "png": 579554,
+      "svg": 3463142,
+      "pdf": 1218940
+    },
+    "warnings": [],
+    "checks": [
+      "36 supplied values preserved",
+      "36 valid geographic units rendered",
+      "60 visible text bounds inspected",
+      "repeat-run layout/data signature matched"
+    ],
+    "visual_issues": "Map labels, northeast callouts, legend, and source notes are readable without collisions.",
+    "visual_severity": "none",
+    "exception": null,
+    "traceback": null,
+    "outputs": {
+      "png": "outputs/geographic/08_india_state_wise_indicator.png",
+      "svg": "outputs/geographic/08_india_state_wise_indicator.svg",
+      "pdf": "outputs/geographic/08_india_state_wise_indicator.pdf"
+    }
+  }
+}

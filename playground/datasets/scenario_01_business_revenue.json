@@ -1,0 +1,16 @@
+{
+  "title": "How annual revenue is allocated",
+  "subtitle": "Fictional Meridian Works · synthetic USD millions",
+  "source": "Synthetic playground data",
+  "unit": "USD millions",
+  "synthetic": true,
+  "value_format": "${:,.0f}M",
+  "options": {"theme": "editorial", "color_by": "target", "figsize": [11.5, 6.4]},
+  "edges": [
+    {"source": "Annual revenue", "target": "Operating expenses", "value": 42},
+    {"source": "Annual revenue", "target": "Employees", "value": 31},
+    {"source": "Annual revenue", "target": "Infrastructure", "value": 12},
+    {"source": "Annual revenue", "target": "Taxes", "value": 8},
+    {"source": "Annual revenue", "target": "Net profit", "value": 7}
+  ]
+}

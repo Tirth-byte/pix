@@ -1,0 +1,42 @@
+{
+  "01": {
+    "severity": "none",
+    "issues": "No material visual issue at normal viewing size."
+  },
+  "02": {
+    "severity": "none",
+    "issues": "No clipping or collisions observed; internal node backplates remain readable on the midnight theme."
+  },
+  "03": {
+    "severity": "none",
+    "issues": "Dense by design, but labels, values, and node boundaries remain readable at normal viewing size."
+  },
+  "04": {
+    "severity": "none",
+    "issues": "No material visual issue; parent summaries and leaf labels remain legible and inside the chart."
+  },
+  "05": {
+    "severity": "none",
+    "issues": "Tiny skewed tiles correctly suppress text; no clipping or forced unreadable labels observed."
+  },
+  "06": {
+    "severity": "none",
+    "issues": "No material visual issue; center hierarchy, rotated labels, and the external callout are readable."
+  },
+  "07": {
+    "severity": "none",
+    "issues": "Long-name labels are selectively suppressed or called out without visible clipping."
+  },
+  "08": {
+    "severity": "none",
+    "issues": "Map labels, northeast callouts, legend, and source notes are readable without collisions."
+  },
+  "09": {
+    "severity": "none",
+    "issues": "No material visual issue; all 9 categories use distinct swatches and all 9 callouts and leader lines sit cleanly separated from the Category legend across PNG, SVG, and PDF on both Editorial and Midnight themes."
+  },
+  "10": {
+    "severity": "none",
+    "issues": "Zeros, missing regions, small values, and the outlier remain visually distinguishable; callouts are unclipped."
+  }
+}

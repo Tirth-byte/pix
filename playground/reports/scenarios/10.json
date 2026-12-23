@@ -1,0 +1,81 @@
+{
+  "id": "10",
+  "scenario": "Geographic Edge Cases",
+  "engine": "geographic",
+  "last_attempt": {
+    "id": "10",
+    "run_id": "2026-12-23T08:20:33.509821+00:00",
+    "executed_at": "2026-12-23T08:20:44.432157+00:00",
+    "completed_at": "2026-12-23T08:20:46.531154+00:00",
+    "scenario": "Geographic Edge Cases",
+    "engine": "geographic",
+    "status": "passed",
+    "dataset": "datasets/scenario_10_geographic_edges.json",
+    "dataset_size": 11,
+    "dataset_source": "Synthetic playground data \u00b7 no factual interpretation",
+    "synthetic": true,
+    "unit": "test units",
+    "description": "Synthetic zeros, missing regions, an outlier, and widely varying values.",
+    "render_seconds": 1.2728,
+    "repeat_seconds": 0.8226,
+    "file_sizes": {
+      "png": 442286,
+      "svg": 3193502,
+      "pdf": 1149494
+    },
+    "warnings": [],
+    "checks": [
+      "11 supplied values preserved",
+      "36 valid geographic units rendered",
+      "28 visible text bounds inspected",
+      "repeat-run layout/data signature matched"
+    ],
+    "visual_issues": "Zeros, missing regions, small values, and the outlier remain visually distinguishable; callouts are unclipped.",
+    "visual_severity": "none",
+    "exception": null,
+    "traceback": null,
+    "outputs": {
+      "png": "outputs/geographic/10_geographic_edge_cases.png",
+      "svg": "outputs/geographic/10_geographic_edge_cases.svg",
+      "pdf": "outputs/geographic/10_geographic_edge_cases.pdf"
+    }
+  },
+  "last_success": {
+    "id": "10",
+    "run_id": "2026-12-23T08:20:33.509821+00:00",
+    "executed_at": "2026-12-23T08:20:44.432157+00:00",
+    "completed_at": "2026-12-23T08:20:46.531154+00:00",
+    "scenario": "Geographic Edge Cases",
+    "engine": "geographic",
+    "status": "passed",
+    "dataset": "datasets/scenario_10_geographic_edges.json",
+    "dataset_size": 11,
+    "dataset_source": "Synthetic playground data \u00b7 no factual interpretation",
+    "synthetic": true,
+    "unit": "test units",
+    "description": "Synthetic zeros, missing regions, an outlier, and widely varying values.",
+    "render_seconds": 1.2728,
+    "repeat_seconds": 0.8226,
+    "file_sizes": {
+      "png": 442286,
+      "svg": 3193502,
+      "pdf": 1149494
+    },
+    "warnings": [],
+    "checks": [
+      "11 supplied values preserved",
+      "36 valid geographic units rendered",
+      "28 visible text bounds inspected",
+      "repeat-run layout/data signature matched"
+    ],
+    "visual_issues": "Zeros, missing regions, small values, and the outlier remain visually distinguishable; callouts are unclipped.",
+    "visual_severity": "none",
+    "exception": null,
+    "traceback": null,
+    "outputs": {
+      "png": "outputs/geographic/10_geographic_edge_cases.png",
+      "svg": "outputs/geographic/10_geographic_edge_cases.svg",
+      "pdf": "outputs/geographic/10_geographic_edge_cases.pdf"
+    }
+  }
+}

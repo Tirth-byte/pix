@@ -1,0 +1,29 @@
+{
+  "title": "Visitor journeys through a product website",
+  "subtitle": "Fictional weekly sessions · synthetic traffic",
+  "source": "Synthetic playground data",
+  "unit": "sessions",
+  "synthetic": true,
+  "value_format": "{:,.0f}",
+  "options": {"theme": "editorial", "color_by": "source", "figsize": [15, 8]},
+  "edges": [
+    {"source": "Organic search", "target": "Product landing page", "value": 18200},
+    {"source": "Paid campaigns", "target": "Campaign landing page", "value": 9400},
+    {"source": "Partner referrals", "target": "Product landing page", "value": 5100},
+    {"source": "Email newsletter", "target": "Editorial content hub", "value": 4300},
+    {"source": "Direct visits", "target": "Homepage", "value": 8700},
+    {"source": "Homepage", "target": "Pricing and plans", "value": 3900},
+    {"source": "Homepage", "target": "Product landing page", "value": 3100},
+    {"source": "Homepage", "target": "Editorial content hub", "value": 1700},
+    {"source": "Product landing page", "target": "Pricing and plans", "value": 14200},
+    {"source": "Product landing page", "target": "Documentation overview", "value": 6100},
+    {"source": "Campaign landing page", "target": "Pricing and plans", "value": 6200},
+    {"source": "Campaign landing page", "target": "Documentation overview", "value": 1800},
+    {"source": "Editorial content hub", "target": "Documentation overview", "value": 2900},
+    {"source": "Pricing and plans", "target": "Trial registration", "value": 7200},
+    {"source": "Pricing and plans", "target": "Sales contact request", "value": 2600},
+    {"source": "Documentation overview", "target": "Trial registration", "value": 3600},
+    {"source": "Trial registration", "target": "Activated workspace", "value": 5400},
+    {"source": "Trial registration", "target": "Incomplete registration", "value": 5400}
+  ]
+}

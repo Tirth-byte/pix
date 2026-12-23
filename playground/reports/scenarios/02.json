@@ -1,0 +1,81 @@
+{
+  "id": "02",
+  "scenario": "Energy Distribution",
+  "engine": "flow",
+  "last_attempt": {
+    "id": "02",
+    "run_id": "2026-12-23T08:20:33.509821+00:00",
+    "executed_at": "2026-12-23T08:20:33.832578+00:00",
+    "completed_at": "2026-12-23T08:20:34.061914+00:00",
+    "scenario": "Energy Distribution",
+    "engine": "flow",
+    "status": "passed",
+    "dataset": "datasets/scenario_02_energy_distribution.json",
+    "dataset_size": 10,
+    "dataset_source": "Synthetic playground data",
+    "synthetic": true,
+    "unit": "GWh",
+    "description": "Synthetic multi-stage electricity generation, transmission, and consumption.",
+    "render_seconds": 0.1805,
+    "repeat_seconds": 0.0452,
+    "file_sizes": {
+      "png": 213472,
+      "svg": 62034,
+      "pdf": 24940
+    },
+    "warnings": [],
+    "checks": [
+      "10 aggregated edges preserved",
+      "11 nodes rendered",
+      "24 visible text bounds inspected",
+      "repeat-run layout/data signature matched"
+    ],
+    "visual_issues": "No clipping or collisions observed; internal node backplates remain readable on the midnight theme.",
+    "visual_severity": "none",
+    "exception": null,
+    "traceback": null,
+    "outputs": {
+      "png": "outputs/flow/02_energy_distribution.png",
+      "svg": "outputs/flow/02_energy_distribution.svg",
+      "pdf": "outputs/flow/02_energy_distribution.pdf"
+    }
+  },
+  "last_success": {
+    "id": "02",
+    "run_id": "2026-12-23T08:20:33.509821+00:00",
+    "executed_at": "2026-12-23T08:20:33.832578+00:00",
+    "completed_at": "2026-12-23T08:20:34.061914+00:00",
+    "scenario": "Energy Distribution",
+    "engine": "flow",
+    "status": "passed",
+    "dataset": "datasets/scenario_02_energy_distribution.json",
+    "dataset_size": 10,
+    "dataset_source": "Synthetic playground data",
+    "synthetic": true,
+    "unit": "GWh",
+    "description": "Synthetic multi-stage electricity generation, transmission, and consumption.",
+    "render_seconds": 0.1805,
+    "repeat_seconds": 0.0452,
+    "file_sizes": {
+      "png": 213472,
+      "svg": 62034,
+      "pdf": 24940
+    },
+    "warnings": [],
+    "checks": [
+      "10 aggregated edges preserved",
+      "11 nodes rendered",
+      "24 visible text bounds inspected",
+      "repeat-run layout/data signature matched"
+    ],
+    "visual_issues": "No clipping or collisions observed; internal node backplates remain readable on the midnight theme.",
+    "visual_severity": "none",
+    "exception": null,
+    "traceback": null,
+    "outputs": {
+      "png": "outputs/flow/02_energy_distribution.png",
+      "svg": "outputs/flow/02_energy_distribution.svg",
+      "pdf": "outputs/flow/02_energy_distribution.pdf"
+    }
+  }
+}

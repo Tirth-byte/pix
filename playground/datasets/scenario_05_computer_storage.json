@@ -1,0 +1,29 @@
+{
+  "title": "Workstation storage allocation",
+  "subtitle": "Fictional 2 TB drive · synthetic gigabytes",
+  "source": "Synthetic playground data",
+  "unit": "GB",
+  "synthetic": true,
+  "chart_type": "treemap",
+  "value_format": "{:,.0f} GB",
+  "options": {"theme": "midnight", "presentation": "detailed", "figsize": [11, 7]},
+  "nodes": [
+    {"id": "drive", "parent": null, "label": "Workstation SSD", "value": 0},
+    {"id": "media", "parent": "drive", "label": "Media Library", "value": 0},
+    {"id": "projects", "parent": "drive", "label": "Active Projects", "value": 0},
+    {"id": "system", "parent": "drive", "label": "System", "value": 0},
+    {"id": "other", "parent": "drive", "label": "Other Files", "value": 0},
+    {"id": "video", "parent": "media", "label": "Raw Video", "value": 980},
+    {"id": "photos", "parent": "media", "label": "Photo Archive", "value": 290},
+    {"id": "audio", "parent": "media", "label": "Audio Library", "value": 74},
+    {"id": "client", "parent": "projects", "label": "Client Projects", "value": 238},
+    {"id": "research", "parent": "projects", "label": "Research Datasets", "value": 121},
+    {"id": "source", "parent": "projects", "label": "Source Repositories", "value": 37},
+    {"id": "os", "parent": "system", "label": "Operating System", "value": 62},
+    {"id": "apps", "parent": "system", "label": "Applications", "value": 49},
+    {"id": "cache", "parent": "system", "label": "Caches", "value": 18},
+    {"id": "documents", "parent": "other", "label": "Documents", "value": 13},
+    {"id": "fonts", "parent": "other", "label": "Fonts", "value": 4},
+    {"id": "misc", "parent": "other", "label": "Miscellaneous", "value": 2}
+  ]
+}

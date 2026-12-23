@@ -1,0 +1,22 @@
+{
+  "title": "Geographic edge cases",
+  "subtitle": "Zeros, explicit missing values, an outlier, and a wide numeric range",
+  "source": "Synthetic playground data · no factual interpretation",
+  "unit": "test units",
+  "synthetic": true,
+  "kind": "numeric",
+  "options": {"theme": "midnight", "figsize": [10, 9], "vmin": 0, "vmax": 1000},
+  "values": {
+    "Delhi": 0,
+    "Goa": 1,
+    "Sikkim": 2,
+    "Kerala": 12,
+    "Rajasthan": 85,
+    "Maharashtra": 240,
+    "Uttar Pradesh": 510,
+    "Tamil Nadu": 760,
+    "Karnataka": 1000,
+    "Assam": null,
+    "Gujarat": null
+  }
+}

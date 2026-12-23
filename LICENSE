@@ -1,0 +1,37 @@
+MIT License
+
+Copyright (c) 2026 Tirth Kavar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Third-party bundled dataset notice:
+
+The MIT License above applies to the original Pix software source code,
+tests, examples, and documentation only.
+
+The bundled India ADM1 geographic boundary file
+(`src/pix/data/india_adm1.geojson`) is NOT covered by the MIT License. It is
+derived from geoBoundaries `gbOpen` India ADM1 (2011 boundary representation,
+2023-12-12 build; listed sources: DataMeet India and Election Commission of
+India) and is redistributed under the Creative Commons Attribution 2.5 India
+(CC BY 2.5 IN) license. Full provenance and attribution details are retained
+in `src/pix/data/INDIA_ADM1_METADATA.md`. This dataset is not an official or
+legally authoritative Survey of India political-boundary product.
