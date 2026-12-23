@@ -4,9 +4,9 @@
   "engine": "geographic",
   "last_attempt": {
     "id": "09",
-    "run_id": "2026-12-23T08:20:33.509821+00:00",
-    "executed_at": "2026-12-23T08:20:41.173964+00:00",
-    "completed_at": "2026-12-23T08:20:44.431274+00:00",
+    "run_id": "2026-12-23T12:05:34.256482+00:00",
+    "executed_at": "2026-12-23T12:06:07.854256+00:00",
+    "completed_at": "2026-12-23T12:07:18.675524+00:00",
     "scenario": "India Regional Categories",
     "engine": "geographic",
     "status": "passed",
@@ -16,18 +16,18 @@
     "synthetic": true,
     "unit": null,
     "description": "Fictional state classifications testing deterministic category colors.",
-    "render_seconds": 1.8715,
-    "repeat_seconds": 1.3822,
+    "render_seconds": 36.311,
+    "repeat_seconds": 34.5093,
     "file_sizes": {
-      "png": 551523,
-      "svg": 3369142,
-      "pdf": 1184824
+      "png": 674687,
+      "svg": 3308884,
+      "pdf": 1164358
     },
     "warnings": [],
     "checks": [
       "36 supplied values preserved",
       "36 valid geographic units rendered",
-      "38 visible text bounds inspected",
+      "51 visible text bounds inspected",
       "repeat-run layout/data signature matched"
     ],
     "visual_issues": "No material visual issue; all 9 categories use distinct swatches and all 9 callouts and leader lines sit cleanly separated from the Category legend across PNG, SVG, and PDF on both Editorial and Midnight themes.",
@@ -42,9 +42,9 @@
   },
   "last_success": {
     "id": "09",
-    "run_id": "2026-12-23T08:20:33.509821+00:00",
-    "executed_at": "2026-12-23T08:20:41.173964+00:00",
-    "completed_at": "2026-12-23T08:20:44.431274+00:00",
+    "run_id": "2026-12-23T12:05:34.256482+00:00",
+    "executed_at": "2026-12-23T12:06:07.854256+00:00",
+    "completed_at": "2026-12-23T12:07:18.675524+00:00",
     "scenario": "India Regional Categories",
     "engine": "geographic",
     "status": "passed",
@@ -54,18 +54,18 @@
     "synthetic": true,
     "unit": null,
     "description": "Fictional state classifications testing deterministic category colors.",
-    "render_seconds": 1.8715,
-    "repeat_seconds": 1.3822,
+    "render_seconds": 36.311,
+    "repeat_seconds": 34.5093,
     "file_sizes": {
-      "png": 551523,
-      "svg": 3369142,
-      "pdf": 1184824
+      "png": 674687,
+      "svg": 3308884,
+      "pdf": 1164358
     },
     "warnings": [],
     "checks": [
       "36 supplied values preserved",
       "36 valid geographic units rendered",
-      "38 visible text bounds inspected",
+      "51 visible text bounds inspected",
       "repeat-run layout/data signature matched"
     ],
     "visual_issues": "No material visual issue; all 9 categories use distinct swatches and all 9 callouts and leader lines sit cleanly separated from the Category legend across PNG, SVG, and PDF on both Editorial and Midnight themes.",

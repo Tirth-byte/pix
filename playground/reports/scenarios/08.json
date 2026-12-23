@@ -4,9 +4,9 @@
   "engine": "geographic",
   "last_attempt": {
     "id": "08",
-    "run_id": "2026-12-23T08:20:33.509821+00:00",
-    "executed_at": "2026-12-23T08:20:37.700683+00:00",
-    "completed_at": "2026-12-23T08:20:41.173528+00:00",
+    "run_id": "2026-12-23T12:05:34.256482+00:00",
+    "executed_at": "2026-12-23T12:05:39.178835+00:00",
+    "completed_at": "2026-12-23T12:06:07.853006+00:00",
     "scenario": "India State-wise Indicator",
     "engine": "geographic",
     "status": "passed",
@@ -16,18 +16,18 @@
     "synthetic": true,
     "unit": "index",
     "description": "Synthetic numeric indicator covering all 36 supported state/UT geometries.",
-    "render_seconds": 2.0787,
-    "repeat_seconds": 1.3904,
+    "render_seconds": 14.0393,
+    "repeat_seconds": 14.6322,
     "file_sizes": {
-      "png": 579554,
-      "svg": 3463142,
-      "pdf": 1218940
+      "png": 675239,
+      "svg": 3388936,
+      "pdf": 1197756
     },
     "warnings": [],
     "checks": [
       "36 supplied values preserved",
       "36 valid geographic units rendered",
-      "60 visible text bounds inspected",
+      "62 visible text bounds inspected",
       "repeat-run layout/data signature matched"
     ],
     "visual_issues": "Map labels, northeast callouts, legend, and source notes are readable without collisions.",
@@ -42,9 +42,9 @@
   },
   "last_success": {
     "id": "08",
-    "run_id": "2026-12-23T08:20:33.509821+00:00",
-    "executed_at": "2026-12-23T08:20:37.700683+00:00",
-    "completed_at": "2026-12-23T08:20:41.173528+00:00",
+    "run_id": "2026-12-23T12:05:34.256482+00:00",
+    "executed_at": "2026-12-23T12:05:39.178835+00:00",
+    "completed_at": "2026-12-23T12:06:07.853006+00:00",
     "scenario": "India State-wise Indicator",
     "engine": "geographic",
     "status": "passed",
@@ -54,18 +54,18 @@
     "synthetic": true,
     "unit": "index",
     "description": "Synthetic numeric indicator covering all 36 supported state/UT geometries.",
-    "render_seconds": 2.0787,
-    "repeat_seconds": 1.3904,
+    "render_seconds": 14.0393,
+    "repeat_seconds": 14.6322,
     "file_sizes": {
-      "png": 579554,
-      "svg": 3463142,
-      "pdf": 1218940
+      "png": 675239,
+      "svg": 3388936,
+      "pdf": 1197756
     },
     "warnings": [],
     "checks": [
       "36 supplied values preserved",
       "36 valid geographic units rendered",
-      "60 visible text bounds inspected",
+      "62 visible text bounds inspected",
       "repeat-run layout/data signature matched"
     ],
     "visual_issues": "Map labels, northeast callouts, legend, and source notes are readable without collisions.",

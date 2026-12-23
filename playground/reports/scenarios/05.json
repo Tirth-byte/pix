@@ -4,9 +4,9 @@
   "engine": "hierarchy",
   "last_attempt": {
     "id": "05",
-    "run_id": "2026-12-23T08:20:33.509821+00:00",
-    "executed_at": "2026-12-23T08:20:35.395062+00:00",
-    "completed_at": "2026-12-23T08:20:36.386872+00:00",
+    "run_id": "2026-12-23T12:05:34.256482+00:00",
+    "executed_at": "2026-12-23T12:05:35.929230+00:00",
+    "completed_at": "2026-12-23T12:05:36.781790+00:00",
     "scenario": "Computer Storage Treemap",
     "engine": "hierarchy",
     "status": "passed",
@@ -16,18 +16,18 @@
     "synthetic": true,
     "unit": "GB",
     "description": "Synthetic storage allocation with a dominant category and tiny leaves.",
-    "render_seconds": 0.6445,
-    "repeat_seconds": 0.3436,
+    "render_seconds": 0.5657,
+    "repeat_seconds": 0.2864,
     "file_sizes": {
-      "png": 200708,
-      "svg": 91692,
-      "pdf": 49055
+      "png": 190134,
+      "svg": 98428,
+      "pdf": 52106
     },
     "warnings": [],
     "checks": [
       "12 leaf values preserved",
       "root total 1888 reconciles",
-      "19 visible text bounds inspected",
+      "21 visible text bounds inspected",
       "repeat-run layout/data signature matched"
     ],
     "visual_issues": "Tiny skewed tiles correctly suppress text; no clipping or forced unreadable labels observed.",
@@ -42,9 +42,9 @@
   },
   "last_success": {
     "id": "05",
-    "run_id": "2026-12-23T08:20:33.509821+00:00",
-    "executed_at": "2026-12-23T08:20:35.395062+00:00",
-    "completed_at": "2026-12-23T08:20:36.386872+00:00",
+    "run_id": "2026-12-23T12:05:34.256482+00:00",
+    "executed_at": "2026-12-23T12:05:35.929230+00:00",
+    "completed_at": "2026-12-23T12:05:36.781790+00:00",
     "scenario": "Computer Storage Treemap",
     "engine": "hierarchy",
     "status": "passed",
@@ -54,18 +54,18 @@
     "synthetic": true,
     "unit": "GB",
     "description": "Synthetic storage allocation with a dominant category and tiny leaves.",
-    "render_seconds": 0.6445,
-    "repeat_seconds": 0.3436,
+    "render_seconds": 0.5657,
+    "repeat_seconds": 0.2864,
     "file_sizes": {
-      "png": 200708,
-      "svg": 91692,
-      "pdf": 49055
+      "png": 190134,
+      "svg": 98428,
+      "pdf": 52106
     },
     "warnings": [],
     "checks": [
       "12 leaf values preserved",
       "root total 1888 reconciles",
-      "19 visible text bounds inspected",
+      "21 visible text bounds inspected",
       "repeat-run layout/data signature matched"
     ],
     "visual_issues": "Tiny skewed tiles correctly suppress text; no clipping or forced unreadable labels observed.",

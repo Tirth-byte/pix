@@ -4,9 +4,9 @@
   "engine": "geographic",
   "last_attempt": {
     "id": "10",
-    "run_id": "2026-12-23T08:20:33.509821+00:00",
-    "executed_at": "2026-12-23T08:20:44.432157+00:00",
-    "completed_at": "2026-12-23T08:20:46.531154+00:00",
+    "run_id": "2026-12-23T12:05:34.256482+00:00",
+    "executed_at": "2026-12-23T12:07:18.676687+00:00",
+    "completed_at": "2026-12-23T12:07:51.751352+00:00",
     "scenario": "Geographic Edge Cases",
     "engine": "geographic",
     "status": "passed",
@@ -16,18 +16,18 @@
     "synthetic": true,
     "unit": "test units",
     "description": "Synthetic zeros, missing regions, an outlier, and widely varying values.",
-    "render_seconds": 1.2728,
-    "repeat_seconds": 0.8226,
+    "render_seconds": 17.6339,
+    "repeat_seconds": 15.4401,
     "file_sizes": {
-      "png": 442286,
-      "svg": 3193502,
-      "pdf": 1149494
+      "png": 462715,
+      "svg": 3153759,
+      "pdf": 1138066
     },
     "warnings": [],
     "checks": [
       "11 supplied values preserved",
       "36 valid geographic units rendered",
-      "28 visible text bounds inspected",
+      "26 visible text bounds inspected",
       "repeat-run layout/data signature matched"
     ],
     "visual_issues": "Zeros, missing regions, small values, and the outlier remain visually distinguishable; callouts are unclipped.",
@@ -42,9 +42,9 @@
   },
   "last_success": {
     "id": "10",
-    "run_id": "2026-12-23T08:20:33.509821+00:00",
-    "executed_at": "2026-12-23T08:20:44.432157+00:00",
-    "completed_at": "2026-12-23T08:20:46.531154+00:00",
+    "run_id": "2026-12-23T12:05:34.256482+00:00",
+    "executed_at": "2026-12-23T12:07:18.676687+00:00",
+    "completed_at": "2026-12-23T12:07:51.751352+00:00",
     "scenario": "Geographic Edge Cases",
     "engine": "geographic",
     "status": "passed",
@@ -54,18 +54,18 @@
     "synthetic": true,
     "unit": "test units",
     "description": "Synthetic zeros, missing regions, an outlier, and widely varying values.",
-    "render_seconds": 1.2728,
-    "repeat_seconds": 0.8226,
+    "render_seconds": 17.6339,
+    "repeat_seconds": 15.4401,
     "file_sizes": {
-      "png": 442286,
-      "svg": 3193502,
-      "pdf": 1149494
+      "png": 462715,
+      "svg": 3153759,
+      "pdf": 1138066
     },
     "warnings": [],
     "checks": [
       "11 supplied values preserved",
       "36 valid geographic units rendered",
-      "28 visible text bounds inspected",
+      "26 visible text bounds inspected",
       "repeat-run layout/data signature matched"
     ],
     "visual_issues": "Zeros, missing regions, small values, and the outlier remain visually distinguishable; callouts are unclipped.",

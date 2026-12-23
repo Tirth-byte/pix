@@ -10,7 +10,7 @@ import unicodedata
 import geopandas as gpd
 
 
-BOUNDARY_VERSION = "geoBoundaries IND ADM1, boundary 2011 / build 2023-12-12"
+BOUNDARY_VERSION = "geoBoundaries IND ADM1 (IND-ADM1-1811400, source updated 2023-01-19 / build 2023-12-12)"
 BOUNDARY_LICENSE = "CC BY 2.5 IN"
 BOUNDARY_URL = "https://www.geoboundaries.org/api/current/gbOpen/IND/ADM1/"
 

@@ -9,6 +9,7 @@ from matplotlib.figure import Figure
 from .chart import Chart
 from .hierarchy_layout import HierarchyTree, SunburstLayout, TreemapLayout, build_hierarchy, sunburst_layout, treemap_layout
 from .hierarchy_render import render_sunburst, render_treemap
+from .progress import progress_scope
 from .themes import Theme, get_hierarchy_theme, get_theme
 
 
@@ -75,6 +76,7 @@ def hierarchy(
     source: str | None = None,
     footer: str | None = None,
     figsize: tuple[float, float] | None = None,
+    progress: bool | str = "auto",
 ) -> HierarchyChart:
     """Create a treemap or sunburst from parent-child data.
 
@@ -122,49 +124,55 @@ def hierarchy(
         if ids is None and len(set(ids_list)) != len(ids_list):
             raise ValueError("Duplicate labels require explicit unique ids.")
 
-    tree = build_hierarchy(ids_list, labels_list, parents_list, values_list, value_mode=value_mode)
-    style = get_hierarchy_theme(get_theme(theme))
-    if value_format is None:
-        formatter = _default_formatter
-    elif isinstance(value_format, str):
-        formatter = lambda number: value_format.format(number)
-    elif callable(value_format):
-        formatter = value_format
-    else:
-        raise TypeError("value_format must be a format string, callable, or None.")
-
-    if figsize is None:
-        if presentation != "classic":
-            if show_summary:
-                figsize = (12.0, 7.6) if chart_type == "treemap" else (11.4, 7.6)
-            else:
-                figsize = (11.2, 6.8) if chart_type == "treemap" else (9.2, 8.0)
-        elif chart_type == "treemap":
-            figsize = (11.2, max(6.4, min(8.2, 5.8 + len(tree.nodes) * 0.025)))
+    with progress_scope(f"Rendered {chart_type}", progress=progress) as status:
+        status.stage("Validating hierarchy")
+        tree = build_hierarchy(ids_list, labels_list, parents_list, values_list, value_mode=value_mode)
+        style = get_hierarchy_theme(get_theme(theme))
+        if value_format is None:
+            formatter = _default_formatter
+        elif isinstance(value_format, str):
+            formatter = lambda number: value_format.format(number)
+        elif callable(value_format):
+            formatter = value_format
         else:
-            figsize = (9.0, 8.0)
-    if chart_type == "treemap":
-        layout = treemap_layout(
-            tree, padding=padding,
-            presentation="classic" if presentation == "classic" else "story",
-        )
-        figure = render_treemap(
-            tree, layout, style, formatter, title=title, subtitle=subtitle,
-            show_values=show_values, label_mode=label_mode, detail=detail,
-            presentation=presentation, show_summary=show_summary,
-            show_percentages=show_percentages,
-            source=source, footer=footer, figsize=figsize,
-        )
-    else:
-        layout = sunburst_layout(tree, start_angle=start_angle, clockwise=direction == "clockwise", inner_radius=inner_radius)
-        figure = render_sunburst(
-            tree, layout, style, formatter, title=title, subtitle=subtitle,
-            show_values=show_values, center_text=center_text,
-            exterior_labels=exterior_labels, label_mode=label_mode,
-            detail=detail, legend=legend, presentation=presentation,
-            show_summary=show_summary,
-            show_percentages=show_percentages, source=source, footer=footer,
-            figsize=figsize,
-        )
-    return HierarchyChart(figure, tree, layout, chart_type)
+            raise TypeError("value_format must be a format string, callable, or None.")
+
+        if figsize is None:
+            if presentation != "classic":
+                if show_summary:
+                    figsize = (12.0, 7.6) if chart_type == "treemap" else (11.4, 7.6)
+                else:
+                    figsize = (11.2, 6.8) if chart_type == "treemap" else (9.2, 8.0)
+            elif chart_type == "treemap":
+                figsize = (11.2, max(6.4, min(8.2, 5.8 + len(tree.nodes) * 0.025)))
+            else:
+                figsize = (9.0, 8.0)
+        if chart_type == "treemap":
+            status.stage("Computing treemap layout")
+            layout = treemap_layout(
+                tree, padding=padding,
+                presentation="classic" if presentation == "classic" else "story",
+            )
+            status.stage("Rendering treemap")
+            figure = render_treemap(
+                tree, layout, style, formatter, title=title, subtitle=subtitle,
+                show_values=show_values, label_mode=label_mode, detail=detail,
+                presentation=presentation, show_summary=show_summary,
+                show_percentages=show_percentages,
+                source=source, footer=footer, figsize=figsize,
+            )
+        else:
+            status.stage("Computing sunburst layout")
+            layout = sunburst_layout(tree, start_angle=start_angle, clockwise=direction == "clockwise", inner_radius=inner_radius)
+            status.stage("Rendering sunburst")
+            figure = render_sunburst(
+                tree, layout, style, formatter, title=title, subtitle=subtitle,
+                show_values=show_values, center_text=center_text,
+                exterior_labels=exterior_labels, label_mode=label_mode,
+                detail=detail, legend=legend, presentation=presentation,
+                show_summary=show_summary,
+                show_percentages=show_percentages, source=source, footer=footer,
+                figsize=figsize,
+            )
+        return HierarchyChart(figure, tree, layout, chart_type)
 

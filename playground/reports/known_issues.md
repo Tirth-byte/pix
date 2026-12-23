@@ -40,13 +40,19 @@
 - **Locations:** `src/pix/flow.py:148`, `src/pix/hierarchy_render.py:191`
 - **Status:** Documented for future enhancement. Flow nodes carry direct labels; classic sunburst legends now emit a `UserWarning` when omitting branches beyond 8.
 
-### Minor sunburst curved-wedge label overhang
-- **Severity:** low (deferred)
-- **Location:** `src/pix/hierarchy_render.py` (ring-0 containment uses wedge axis-aligned `get_window_extent()`).
-- **Example:** `Connected Devices Division` slightly crosses its left radial divider in Scenario 07. Readable; hierarchy presentation is feature-frozen.
+### Minor sunburst curved-wedge label overhang (`H-01`)
+- **Severity:** resolved in v0.4.0
+- **Status:** Resolved in `src/pix/hierarchy_render.py` via `_text_inside_wedge()` (dense-sampled rotated-edge containment against true curved `Wedge` bounds) plus deterministic radial probing and metric wrapping for Ring 0 parent values.
+
+### Treemap divider interference (`H-02`) & classic treemap text overlap (`H-03`)
+- **Severity:** resolved in v0.4.0
+- **Status:** Resolved in `src/pix/hierarchy_render.py` via subtle fill-matched parent label shields (`_pix_label_shield`) and renderer-measured classic treemap spacing/collision prevention.
+
+### Stage 1 geographic accuracy, labeling, contrast & island clearance (`G-01`–`G-06`)
+- **Severity:** resolved in v0.4.0
+- **Status:** Resolved in `src/pix/geo_labels.py`, `src/pix/geo_render.py`, `src/pix/geo_data.py`, `src/pix/maps.py`, and `src/pix/data/INDIA_ADM1_METADATA.md`. All 24 built-in Editorial/Midnight colors achieve `>= 4.54:1` contrast with `#FFFFFF` / `#0B0E13`.
 
 ### Pre-publication status
-1. **Distribution name:** Resolved — PyPI distribution renamed to `pixcharts` (confirmed HTTP 404 / available on PyPI; import namespace remains `import pix as px`).
+1. **Distribution name:** Resolved — PyPI distribution is `pixcharts` (import namespace remains `import pix as px`).
 2. **Package `LICENSE` file:** Resolved — MIT `LICENSE` added (Copyright (c) 2026 Tirth Kavar) with separate CC BY 2.5 IN notice for `src/pix/data/india_adm1.geojson`.
-3. **Final distribution build:** Rebuilt cleanly as `dist/pixcharts-0.3.0-py3-none-any.whl` and `dist/pixcharts-0.3.0.tar.gz`.
-4. **Pending before public upload:** Add `[project.urls]` (`Homepage`, `Repository`, `Issues`) once the GitHub repository URL is created, and publish with `twine upload` when approved.
+3. **Final distribution build:** Pending `v0.4.0` build and verification (`v0.3.0` tag remains untouched on GitHub).

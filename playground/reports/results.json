@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-23T08:20:46.531247+00:00",
-  "run_id": "2026-12-23T08:20:33.509821+00:00",
+  "generated_at": "2026-12-23T12:07:51.751775+00:00",
+  "run_id": "2026-12-23T12:05:34.256482+00:00",
   "environment": {
-    "Pix": "0.3.0",
+    "Pix": "0.4.0",
     "Python": "3.12.16",
     "Matplotlib": "3.11.2",
     "Platform": "macOS-27.0-arm64-arm-64bit",
@@ -11,9 +11,9 @@
   "results": [
     {
       "id": "01",
-      "run_id": "2026-12-23T08:20:33.509821+00:00",
-      "executed_at": "2026-12-23T08:20:33.510210+00:00",
-      "completed_at": "2026-12-23T08:20:33.832194+00:00",
+      "run_id": "2026-12-23T12:05:34.256482+00:00",
+      "executed_at": "2026-12-23T12:05:34.257265+00:00",
+      "completed_at": "2026-12-23T12:05:34.488639+00:00",
       "scenario": "Business Revenue Flow",
       "engine": "flow",
       "status": "passed",
@@ -23,8 +23,8 @@
       "synthetic": true,
       "unit": "USD millions",
       "description": "Synthetic annual revenue allocation with multiple outgoing branches.",
-      "render_seconds": 0.2865,
-      "repeat_seconds": 0.0314,
+      "render_seconds": 0.2133,
+      "repeat_seconds": 0.0178,
       "file_sizes": {
         "png": 128247,
         "svg": 42141,
@@ -49,9 +49,9 @@
     },
     {
       "id": "02",
-      "run_id": "2026-12-23T08:20:33.509821+00:00",
-      "executed_at": "2026-12-23T08:20:33.832578+00:00",
-      "completed_at": "2026-12-23T08:20:34.061914+00:00",
+      "run_id": "2026-12-23T12:05:34.256482+00:00",
+      "executed_at": "2026-12-23T12:05:34.489026+00:00",
+      "completed_at": "2026-12-23T12:05:34.688961+00:00",
       "scenario": "Energy Distribution",
       "engine": "flow",
       "status": "passed",
@@ -61,8 +61,8 @@
       "synthetic": true,
       "unit": "GWh",
       "description": "Synthetic multi-stage electricity generation, transmission, and consumption.",
-      "render_seconds": 0.1805,
-      "repeat_seconds": 0.0452,
+      "render_seconds": 0.1691,
+      "repeat_seconds": 0.0307,
       "file_sizes": {
         "png": 213472,
         "svg": 62034,
@@ -87,9 +87,9 @@
     },
     {
       "id": "03",
-      "run_id": "2026-12-23T08:20:33.509821+00:00",
-      "executed_at": "2026-12-23T08:20:34.062857+00:00",
-      "completed_at": "2026-12-23T08:20:34.367936+00:00",
+      "run_id": "2026-12-23T12:05:34.256482+00:00",
+      "executed_at": "2026-12-23T12:05:34.689323+00:00",
+      "completed_at": "2026-12-23T12:05:34.961485+00:00",
       "scenario": "Complex Website Traffic",
       "engine": "flow",
       "status": "passed",
@@ -99,8 +99,8 @@
       "synthetic": true,
       "unit": "sessions",
       "description": "Synthetic acquisition-to-page-to-conversion traffic with unequal routes.",
-      "render_seconds": 0.2476,
-      "repeat_seconds": 0.0539,
+      "render_seconds": 0.2309,
+      "repeat_seconds": 0.041,
       "file_sizes": {
         "png": 347845,
         "svg": 76846,
@@ -125,9 +125,9 @@
     },
     {
       "id": "04",
-      "run_id": "2026-12-23T08:20:33.509821+00:00",
-      "executed_at": "2026-12-23T08:20:34.368334+00:00",
-      "completed_at": "2026-12-23T08:20:35.394671+00:00",
+      "run_id": "2026-12-23T12:05:34.256482+00:00",
+      "executed_at": "2026-12-23T12:05:34.961825+00:00",
+      "completed_at": "2026-12-23T12:05:35.928872+00:00",
       "scenario": "Company Budget Treemap",
       "engine": "hierarchy",
       "status": "passed",
@@ -137,18 +137,18 @@
       "synthetic": true,
       "unit": "USD millions",
       "description": "Synthetic department and subdepartment budget allocation.",
-      "render_seconds": 0.665,
-      "repeat_seconds": 0.3577,
+      "render_seconds": 0.6626,
+      "repeat_seconds": 0.3043,
       "file_sizes": {
-        "png": 240058,
-        "svg": 95778,
-        "pdf": 50129
+        "png": 211367,
+        "svg": 101232,
+        "pdf": 52642
       },
       "warnings": [],
       "checks": [
         "9 leaf values preserved",
         "root total 146 reconciles",
-        "23 visible text bounds inspected",
+        "25 visible text bounds inspected",
         "repeat-run layout/data signature matched"
       ],
       "visual_issues": "No material visual issue; parent summaries and leaf labels remain legible and inside the chart.",
@@ -163,9 +163,9 @@
     },
     {
       "id": "05",
-      "run_id": "2026-12-23T08:20:33.509821+00:00",
-      "executed_at": "2026-12-23T08:20:35.395062+00:00",
-      "completed_at": "2026-12-23T08:20:36.386872+00:00",
+      "run_id": "2026-12-23T12:05:34.256482+00:00",
+      "executed_at": "2026-12-23T12:05:35.929230+00:00",
+      "completed_at": "2026-12-23T12:05:36.781790+00:00",
       "scenario": "Computer Storage Treemap",
       "engine": "hierarchy",
       "status": "passed",
@@ -175,18 +175,18 @@
       "synthetic": true,
       "unit": "GB",
       "description": "Synthetic storage allocation with a dominant category and tiny leaves.",
-      "render_seconds": 0.6445,
-      "repeat_seconds": 0.3436,
+      "render_seconds": 0.5657,
+      "repeat_seconds": 0.2864,
       "file_sizes": {
-        "png": 200708,
-        "svg": 91692,
-        "pdf": 49055
+        "png": 190134,
+        "svg": 98428,
+        "pdf": 52106
       },
       "warnings": [],
       "checks": [
         "12 leaf values preserved",
         "root total 1888 reconciles",
-        "19 visible text bounds inspected",
+        "21 visible text bounds inspected",
         "repeat-run layout/data signature matched"
       ],
       "visual_issues": "Tiny skewed tiles correctly suppress text; no clipping or forced unreadable labels observed.",
@@ -201,9 +201,9 @@
     },
     {
       "id": "06",
-      "run_id": "2026-12-23T08:20:33.509821+00:00",
-      "executed_at": "2026-12-23T08:20:36.387305+00:00",
-      "completed_at": "2026-12-23T08:20:37.103804+00:00",
+      "run_id": "2026-12-23T12:05:34.256482+00:00",
+      "executed_at": "2026-12-23T12:05:36.782250+00:00",
+      "completed_at": "2026-12-23T12:05:37.952398+00:00",
       "scenario": "Organization Sunburst",
       "engine": "hierarchy",
       "status": "passed",
@@ -213,18 +213,18 @@
       "synthetic": true,
       "unit": "employees",
       "description": "Synthetic multi-level organization with varied branch sizes.",
-      "render_seconds": 0.4996,
-      "repeat_seconds": 0.2132,
+      "render_seconds": 0.688,
+      "repeat_seconds": 0.4817,
       "file_sizes": {
-        "png": 456632,
-        "svg": 103383,
-        "pdf": 53532
+        "png": 486030,
+        "svg": 113967,
+        "pdf": 57132
       },
       "warnings": [],
       "checks": [
         "13 leaf values preserved",
         "root total 260 reconciles",
-        "21 visible text bounds inspected",
+        "26 visible text bounds inspected",
         "repeat-run layout/data signature matched"
       ],
       "visual_issues": "No material visual issue; center hierarchy, rotated labels, and the external callout are readable.",
@@ -239,9 +239,9 @@
     },
     {
       "id": "07",
-      "run_id": "2026-12-23T08:20:33.509821+00:00",
-      "executed_at": "2026-12-23T08:20:37.104229+00:00",
-      "completed_at": "2026-12-23T08:20:37.700265+00:00",
+      "run_id": "2026-12-23T12:05:34.256482+00:00",
+      "executed_at": "2026-12-23T12:05:37.952802+00:00",
+      "completed_at": "2026-12-23T12:05:39.178444+00:00",
       "scenario": "Product Portfolio Sunburst",
       "engine": "hierarchy",
       "status": "passed",
@@ -251,18 +251,18 @@
       "synthetic": true,
       "unit": "USD millions",
       "description": "Synthetic division/category/product revenue with long labels.",
-      "render_seconds": 0.4254,
-      "repeat_seconds": 0.1669,
+      "render_seconds": 0.7071,
+      "repeat_seconds": 0.5181,
       "file_sizes": {
-        "png": 455076,
-        "svg": 100639,
-        "pdf": 52697
+        "png": 534099,
+        "svg": 111873,
+        "pdf": 52561
       },
       "warnings": [],
       "checks": [
         "12 leaf values preserved",
         "root total 560 reconciles",
-        "12 visible text bounds inspected",
+        "18 visible text bounds inspected",
         "repeat-run layout/data signature matched"
       ],
       "visual_issues": "Long-name labels are selectively suppressed or called out without visible clipping.",
@@ -277,9 +277,9 @@
     },
     {
       "id": "08",
-      "run_id": "2026-12-23T08:20:33.509821+00:00",
-      "executed_at": "2026-12-23T08:20:37.700683+00:00",
-      "completed_at": "2026-12-23T08:20:41.173528+00:00",
+      "run_id": "2026-12-23T12:05:34.256482+00:00",
+      "executed_at": "2026-12-23T12:05:39.178835+00:00",
+      "completed_at": "2026-12-23T12:06:07.853006+00:00",
       "scenario": "India State-wise Indicator",
       "engine": "geographic",
       "status": "passed",
@@ -289,18 +289,18 @@
       "synthetic": true,
       "unit": "index",
       "description": "Synthetic numeric indicator covering all 36 supported state/UT geometries.",
-      "render_seconds": 2.0787,
-      "repeat_seconds": 1.3904,
+      "render_seconds": 14.0393,
+      "repeat_seconds": 14.6322,
       "file_sizes": {
-        "png": 579554,
-        "svg": 3463142,
-        "pdf": 1218940
+        "png": 675239,
+        "svg": 3388936,
+        "pdf": 1197756
       },
       "warnings": [],
       "checks": [
         "36 supplied values preserved",
         "36 valid geographic units rendered",
-        "60 visible text bounds inspected",
+        "62 visible text bounds inspected",
         "repeat-run layout/data signature matched"
       ],
       "visual_issues": "Map labels, northeast callouts, legend, and source notes are readable without collisions.",
@@ -315,9 +315,9 @@
     },
     {
       "id": "09",
-      "run_id": "2026-12-23T08:20:33.509821+00:00",
-      "executed_at": "2026-12-23T08:20:41.173964+00:00",
-      "completed_at": "2026-12-23T08:20:44.431274+00:00",
+      "run_id": "2026-12-23T12:05:34.256482+00:00",
+      "executed_at": "2026-12-23T12:06:07.854256+00:00",
+      "completed_at": "2026-12-23T12:07:18.675524+00:00",
       "scenario": "India Regional Categories",
       "engine": "geographic",
       "status": "passed",
@@ -327,18 +327,18 @@
       "synthetic": true,
       "unit": null,
       "description": "Fictional state classifications testing deterministic category colors.",
-      "render_seconds": 1.8715,
-      "repeat_seconds": 1.3822,
+      "render_seconds": 36.311,
+      "repeat_seconds": 34.5093,
       "file_sizes": {
-        "png": 551523,
-        "svg": 3369142,
-        "pdf": 1184824
+        "png": 674687,
+        "svg": 3308884,
+        "pdf": 1164358
       },
       "warnings": [],
       "checks": [
         "36 supplied values preserved",
         "36 valid geographic units rendered",
-        "38 visible text bounds inspected",
+        "51 visible text bounds inspected",
         "repeat-run layout/data signature matched"
       ],
       "visual_issues": "No material visual issue; all 9 categories use distinct swatches and all 9 callouts and leader lines sit cleanly separated from the Category legend across PNG, SVG, and PDF on both Editorial and Midnight themes.",
@@ -353,9 +353,9 @@
     },
     {
       "id": "10",
-      "run_id": "2026-12-23T08:20:33.509821+00:00",
-      "executed_at": "2026-12-23T08:20:44.432157+00:00",
-      "completed_at": "2026-12-23T08:20:46.531154+00:00",
+      "run_id": "2026-12-23T12:05:34.256482+00:00",
+      "executed_at": "2026-12-23T12:07:18.676687+00:00",
+      "completed_at": "2026-12-23T12:07:51.751352+00:00",
       "scenario": "Geographic Edge Cases",
       "engine": "geographic",
       "status": "passed",
@@ -365,18 +365,18 @@
       "synthetic": true,
       "unit": "test units",
       "description": "Synthetic zeros, missing regions, an outlier, and widely varying values.",
-      "render_seconds": 1.2728,
-      "repeat_seconds": 0.8226,
+      "render_seconds": 17.6339,
+      "repeat_seconds": 15.4401,
       "file_sizes": {
-        "png": 442286,
-        "svg": 3193502,
-        "pdf": 1149494
+        "png": 462715,
+        "svg": 3153759,
+        "pdf": 1138066
       },
       "warnings": [],
       "checks": [
         "11 supplied values preserved",
         "36 valid geographic units rendered",
-        "28 visible text bounds inspected",
+        "26 visible text bounds inspected",
         "repeat-run layout/data signature matched"
       ],
       "visual_issues": "Zeros, missing regions, small values, and the outlier remain visually distinguishable; callouts are unclipped.",

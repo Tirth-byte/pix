@@ -751,3 +751,129 @@ def test_classic_sunburst_legend_warns_when_more_than_eight_top_branches():
     assert any(issubclass(item.category, UserWarning) and "2 additional top-level categories were omitted" in str(item.message) for item in caught_many)
     assert len(chart_many.figure.legends[0].get_texts()) == 8
 
+
+@pytest.mark.parametrize(("presentation", "theme"), [
+    ("editorial", "editorial"),
+    ("editorial", "midnight"),
+    ("classic", "editorial"),
+    ("detailed", "midnight"),
+])
+def test_sunburst_labels_fit_true_curved_wedge_geometry(presentation, theme):
+    from matplotlib.patches import Wedge
+    from pix.hierarchy_render import _text_inside_wedge
+
+    chart = px.hierarchy(
+        ids=[
+            "root", "core", "growth", "services", "experimental",
+            "c1", "c2", "g1", "g2", "s1", "s2", "e1",
+        ],
+        labels=[
+            "Total", "Core Platform", "Growth Products", "Professional Services",
+            "Experimental Labs",
+            "Compute Engine", "Data Warehouse", "Self-Serve", "Enterprise",
+            "Advisory", "Training", "Quantum Pilot",
+        ],
+        parents=[
+            None, "root", "root", "root", "root",
+            "core", "core", "growth", "growth", "services", "services", "experimental",
+        ],
+        values=[0, 0, 0, 0, 0, 340, 210, 150, 130, 68, 52, 42],
+        type="sunburst", presentation=presentation, theme=theme,
+        figsize=(9.6, 8.2),
+    )
+    ax = chart.figure.axes[0]
+    chart.figure.canvas.draw()
+    renderer = chart.figure.canvas.get_renderer()
+    for text in ax.texts:
+        patch = getattr(text, "_pix_region_patch", None)
+        if isinstance(patch, Wedge):
+            assert _text_inside_wedge(ax, renderer, text, patch, pad_px=1.5), (
+                f"{text.get_text()!r} exceeds its curved wedge in {presentation}/{theme}"
+            )
+
+
+@pytest.mark.parametrize("theme", ["editorial", "midnight"])
+def test_editorial_treemap_shields_parent_labels_from_child_dividers(theme):
+    chart = px.hierarchy(
+        ids=[
+            "budget", "eng", "gtm", "ops",
+            "platform", "ai", "security",
+            "sales", "marketing", "support",
+            "people", "finance", "facilities",
+        ],
+        labels=[
+            "Operating Budget", "Product & Engineering", "Commercial", "Operations",
+            "Platform Systems", "Applied Research", "Security & Trust",
+            "Enterprise Sales", "Brand & Demand", "Customer Support",
+            "People & Talent", "Finance & Legal", "Facilities",
+        ],
+        parents=[
+            None, "budget", "budget", "budget",
+            "eng", "eng", "eng",
+            "gtm", "gtm", "gtm",
+            "ops", "ops", "ops",
+        ],
+        values=[0, 0, 0, 0, 38, 22, 14, 24, 15, 11, 9, 8, 6],
+        type="treemap", presentation="editorial", theme=theme,
+        value_format=lambda v: f"${v:,.0f}M", figsize=(11.4, 6.8),
+    )
+    ax = chart.figure.axes[0]
+    chart.figure.canvas.draw()
+    renderer = chart.figure.canvas.get_renderer()
+    shields = [p.get_window_extent(renderer) for p in ax.patches if getattr(p, "_pix_label_shield", False)]
+    assert len(shields) >= 3
+    for text in ax.texts:
+        if getattr(text, "_pix_role", None) in {"primary_group", "primary_metric", "primary_percentage"}:
+            tb = text.get_window_extent(renderer)
+            assert any(
+                sb.x0 <= tb.x0 and sb.x1 >= tb.x1 and sb.y0 <= tb.y0 and sb.y1 >= tb.y1
+                for sb in shields
+            ), f"Parent label {text.get_text()!r} lacks a protective divider shield"
+
+
+@pytest.mark.parametrize(("theme", "figsize"), [
+    ("editorial", (6.8, 4.4)),
+    ("midnight", (10.2, 6.6)),
+])
+def test_classic_treemap_has_no_text_overlap_or_heading_collision(theme, figsize):
+    chart = px.hierarchy(
+        ids=[
+            "budget", "eng", "gtm", "ops",
+            "platform", "ai", "security",
+            "sales", "marketing", "support",
+            "people", "finance", "facilities",
+        ],
+        labels=[
+            "Operating Budget", "Product & Engineering", "Commercial", "Operations",
+            "Platform Systems", "Applied Research", "Security & Trust",
+            "Enterprise Sales", "Brand & Demand", "Customer Support",
+            "People & Talent", "Finance & Legal", "Facilities",
+        ],
+        parents=[
+            None, "budget", "budget", "budget",
+            "eng", "eng", "eng",
+            "gtm", "gtm", "gtm",
+            "ops", "ops", "ops",
+        ],
+        values=[0, 0, 0, 0, 38, 22, 14, 24, 15, 11, 9, 8, 6],
+        type="treemap", presentation="classic", theme=theme,
+        title="Company operating budget", subtitle="Compact classic treemap",
+        value_format=lambda v: f"${v:,.0f}M", figsize=figsize,
+    )
+    ax = chart.figure.axes[0]
+    chart.figure.canvas.draw()
+    renderer = chart.figure.canvas.get_renderer()
+    boxes = [(t.get_text(), t.get_window_extent(renderer)) for t in ax.texts]
+    for i in range(len(boxes)):
+        for j in range(i + 1, len(boxes)):
+            b1, b2 = boxes[i][1], boxes[j][1]
+            ox = min(b1.x1, b2.x1) - max(b1.x0, b2.x0)
+            oy = min(b1.y1, b2.y1) - max(b1.y0, b2.y0)
+            assert not (ox > 1.0 and oy > 1.0), (
+                f"Classic treemap overlap between {boxes[i][0]!r} and {boxes[j][0]!r}"
+            )
+    ax_top = ax.get_window_extent(renderer).y1
+    for t in chart.figure.texts:
+        if not t.get_text().startswith("Source:"):
+            assert t.get_window_extent(renderer).y0 >= ax_top + 4.0
+

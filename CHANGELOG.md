@@ -2,6 +2,28 @@
 
 All notable changes to Pix (`pixcharts`) are documented in this file.
 
+## v0.4.0 — 2026-12-23
+
+Visual quality, cartographic labeling, and hierarchy containment release (existing `v0.3.0` tag unchanged).
+
+### Geographic engine improvements (Stage 1)
+- **Complete-label mode (`label_mode="all"`)**: Added validated `label_mode` (`"smart"`, `"all"`, `"none"`) to `px.map()` identifying all 36 India states and union territories with strict polygon containment, balanced wrapping, consistent `name + value/category` display, locator dots for tiny regions/callouts, and actionable `UserWarning`s naming omitted regions and recommended figure sizes when space is insufficient.
+- **Proximity & cost-based crossing-free routing**: Replaced equal-count lane rebalancing with general ray-cast routing prioritizing coastal exposure, foreign-land traversal length, leader length, and detached-island clearance (preventing mainland leaders such as Andhra Pradesh from crossing Andaman and Nicobar Islands). Eliminated leader-to-leader crossings (`0`) and leader-to-internal-text intersections (`0`) across all verified layouts via asymmetric vertical packing, 2-opt Euclidean uncrossing, and bounded internal-label relocation/promotion.
+- **Header/footer clearance & composition**: Pre-measured title, subtitle, missing legend, source, and boundary note obstacles; reduced complete-mode horizontal margins so India renders larger; tucked colorbar/legend snug beside the right callout lane; improved secondary callout contrast and added subtle stone/slate hairline borders for pale regions.
+- **WCAG AA contrast across all built-in map colors**: Updated `DARK_INK` from `#18222B` to `#0B0E13` without altering any palette color — all 12 Editorial and 12 Midnight categorical fills now achieve `>= 4.54:1` contrast (Editorial min `#687887` `4.54:1`; `#5C8F7B` `5.31:1`, `#4D898C` `4.94:1`, `#B85F70` `4.60:1`; Midnight min `5.04:1`).
+- **Corrected upstream boundary provenance**: Updated `src/pix/data/INDIA_ADM1_METADATA.md`, `BOUNDARY_VERSION`, and footer metadata to `IND-ADM1-1811400` (`source updated 2023-01-19; build 2023-12-12`), documenting the upstream `boundaryYear: 2011` mismatch and coastal/island area differences relative to GoI official figures.
+
+### Hierarchy engine improvements (Stage 2)
+- **Sunburst curved-wedge containment (`H-01`)**: Replaced axis-aligned bounding-box checks with dense-sampled rotated-edge containment inside actual rendered `Wedge` geometry (both inner/outer radii and angular bounds). Added clean 2-line wrap/tangential fallbacks for wide side sectors and deterministic radial probing plus metric wrapping for Ring 0 parent values (`Analytics`, `Corporate Functions`, `Cloud Platforms`, `Core Platform`).
+- **Treemap divider clearance (`H-02`)**: Added subtle fill-matched protective label shields behind editorial treemap primary parent label blocks so child separator lines do not cut through parent names or values, preserving exact proportional rectangle geometry.
+- **Classic treemap measured spacing (`H-03`)**: Measured headings/notes before adjusting `top_edge`, replaced fixed `figsize[1] * 72` offsets and character guesses with real renderer metrics, anchored values cleanly below measured `name_bounds.y0`, and prevented parent/child and name/value overlaps.
+
+### Regenerated gallery & regression coverage
+- **Performance optimization**: Eliminated expensive `shapely.buffer()` calls via union-find distance connectivity and exact detached-island distance checks, plus bounded artist-free text-measurement and geometry caches — cutting `NUM36 ALL` warm render time from `11.05s → 0.74s` (`1.08s` cold) and `CAT36 ALL` from `11.32s → 0.83s` (`0.84s` cold) with identical placement metrics.
+- **Automatic rendering feedback**: Added zero-dependency, opt-out (`progress=False`) stage-based progress reporting with elapsed time across `px.flow()`, `px.hierarchy()`, `px.map()`, and `Chart.save()` (silent in non-interactive environments, in-place updates in terminals/Jupyter notebooks, nested-suppression and write-failure safe).
+- Regenerated README gallery assets (`assets/`) using the updated engines (`label_mode="all"` on India maps).
+- Added 28 new regression tests across `tests/test_maps.py`, `tests/test_hierarchy.py`, and `tests/test_progress.py` (201 total).
+
 ## v0.3.0 — 2026-12-23
 
 Initial public release candidate of **Pix** — *Beautiful data. Simply visualized.*  

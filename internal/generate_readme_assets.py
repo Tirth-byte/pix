@@ -294,12 +294,13 @@ def build_india_numeric() -> Path:
         values,
         region="india",
         kind="numeric",
+        label_mode="all",
         title="State-wise synthetic opportunity index",
         subtitle="All 36 states and union territories · illustrative index (0–100)",
         source="Illustrative synthetic data · not observed statistics",
         unit="index",
         theme="editorial",
-        figsize=(9.6, 9.2),
+        figsize=(14.0, 9.8),
     )
     return save_chart(chart, "gallery_india_numeric_editorial.png")
 
@@ -325,11 +326,12 @@ def build_india_categorical() -> Path:
         values,
         region="india",
         kind="categorical",
+        label_mode="all",
         title="Regional operating models",
         subtitle="Nine synthetic classifications across 36 states and union territories",
         source="Illustrative synthetic data · categories are fictional",
         theme="editorial",
-        figsize=(10.0, 9.0),
+        figsize=(14.8, 10.0),
     )
     return save_chart(chart, "gallery_india_categorical_editorial.png")
 
@@ -344,12 +346,13 @@ def build_india_sparse_midnight() -> Path:
         values,
         region="india",
         kind="numeric",
+        label_mode="all",
         title="Sparse regional coverage (zeros vs. missing)",
         subtitle="Midnight theme · zero values stay on the color scale while missing regions remain neutral",
         source="Illustrative synthetic data · not observed statistics",
         unit="score",
         theme="midnight",
-        figsize=(9.6, 8.8),
+        figsize=(11.5, 9.2),
     )
     return save_chart(chart, "gallery_india_sparse_midnight.png")
 

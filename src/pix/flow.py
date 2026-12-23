@@ -13,6 +13,7 @@ from matplotlib.patches import PathPatch, Rectangle
 
 from .chart import Chart
 from .core import Layout, compute_layout, normalize_edges
+from .progress import progress_scope
 from .themes import Theme, get_theme
 
 
@@ -107,6 +108,7 @@ def flow(
     layer_padding: float = 0.08,
     curvature: float = 0.42,
     figsize: tuple[float, float] | None = None,
+    progress: bool | str = "auto",
 ) -> FlowChart:
     """Create a publication-quality Sankey flow chart.
 
@@ -115,21 +117,25 @@ def flow(
     retained in the graph but draw zero-width ribbons; at least one positive
     value is required. Unbalanced nodes are represented by unused bar space.
     """
-    if data is not None:
-        if any(item is not None for item in (sources, targets, values)):
-            raise ValueError("Pass either data or sources/targets/values, not both.")
-        sources, targets, values = _extract_dataframe(data, source, target, value)
-    elif any(item is None for item in (sources, targets, values)):
-        raise ValueError("sources, targets, and values are all required when data is not provided.")
-    assert sources is not None and targets is not None and values is not None
-    if color_by not in {"source", "target"}:
-        raise ValueError("color_by must be 'source' or 'target'.")
-    if not 0 <= curvature <= 1:
-        raise ValueError("curvature must be between 0 and 1.")
+    with progress_scope("Rendered flow chart", progress=progress) as status:
+        status.stage("Validating flow data")
+        if data is not None:
+            if any(item is not None for item in (sources, targets, values)):
+                raise ValueError("Pass either data or sources/targets/values, not both.")
+            sources, targets, values = _extract_dataframe(data, source, target, value)
+        elif any(item is None for item in (sources, targets, values)):
+            raise ValueError("sources, targets, and values are all required when data is not provided.")
+        assert sources is not None and targets is not None and values is not None
+        if color_by not in {"source", "target"}:
+            raise ValueError("color_by must be 'source' or 'target'.")
+        if not 0 <= curvature <= 1:
+            raise ValueError("curvature must be between 0 and 1.")
 
-    node_names, edges = normalize_edges(sources, targets, values)
-    layout = compute_layout(node_names, edges, node_width=node_width, node_gap=node_gap, layer_padding=layer_padding)
-    style = get_theme(theme)
+        node_names, edges = normalize_edges(sources, targets, values)
+        status.stage("Computing layered layout")
+        layout = compute_layout(node_names, edges, node_width=node_width, node_gap=node_gap, layer_padding=layer_padding)
+        status.stage("Rendering Sankey figure")
+        style = get_theme(theme)
     max_layer = max(node.layer for node in layout.nodes)
     longest = max(len(str(node)) for node in node_names)
     busiest_layer = max(len(layer) for layer in layout.layers)

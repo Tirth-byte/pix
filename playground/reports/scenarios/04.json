@@ -4,9 +4,9 @@
   "engine": "hierarchy",
   "last_attempt": {
     "id": "04",
-    "run_id": "2026-12-23T08:20:33.509821+00:00",
-    "executed_at": "2026-12-23T08:20:34.368334+00:00",
-    "completed_at": "2026-12-23T08:20:35.394671+00:00",
+    "run_id": "2026-12-23T12:05:34.256482+00:00",
+    "executed_at": "2026-12-23T12:05:34.961825+00:00",
+    "completed_at": "2026-12-23T12:05:35.928872+00:00",
     "scenario": "Company Budget Treemap",
     "engine": "hierarchy",
     "status": "passed",
@@ -16,18 +16,18 @@
     "synthetic": true,
     "unit": "USD millions",
     "description": "Synthetic department and subdepartment budget allocation.",
-    "render_seconds": 0.665,
-    "repeat_seconds": 0.3577,
+    "render_seconds": 0.6626,
+    "repeat_seconds": 0.3043,
     "file_sizes": {
-      "png": 240058,
-      "svg": 95778,
-      "pdf": 50129
+      "png": 211367,
+      "svg": 101232,
+      "pdf": 52642
     },
     "warnings": [],
     "checks": [
       "9 leaf values preserved",
       "root total 146 reconciles",
-      "23 visible text bounds inspected",
+      "25 visible text bounds inspected",
       "repeat-run layout/data signature matched"
     ],
     "visual_issues": "No material visual issue; parent summaries and leaf labels remain legible and inside the chart.",
@@ -42,9 +42,9 @@
   },
   "last_success": {
     "id": "04",
-    "run_id": "2026-12-23T08:20:33.509821+00:00",
-    "executed_at": "2026-12-23T08:20:34.368334+00:00",
-    "completed_at": "2026-12-23T08:20:35.394671+00:00",
+    "run_id": "2026-12-23T12:05:34.256482+00:00",
+    "executed_at": "2026-12-23T12:05:34.961825+00:00",
+    "completed_at": "2026-12-23T12:05:35.928872+00:00",
     "scenario": "Company Budget Treemap",
     "engine": "hierarchy",
     "status": "passed",
@@ -54,18 +54,18 @@
     "synthetic": true,
     "unit": "USD millions",
     "description": "Synthetic department and subdepartment budget allocation.",
-    "render_seconds": 0.665,
-    "repeat_seconds": 0.3577,
+    "render_seconds": 0.6626,
+    "repeat_seconds": 0.3043,
     "file_sizes": {
-      "png": 240058,
-      "svg": 95778,
-      "pdf": 50129
+      "png": 211367,
+      "svg": 101232,
+      "pdf": 52642
     },
     "warnings": [],
     "checks": [
       "9 leaf values preserved",
       "root total 146 reconciles",
-      "23 visible text bounds inspected",
+      "25 visible text bounds inspected",
       "repeat-run layout/data signature matched"
     ],
     "visual_issues": "No material visual issue; parent summaries and leaf labels remain legible and inside the chart.",

@@ -4,9 +4,9 @@
   "engine": "hierarchy",
   "last_attempt": {
     "id": "07",
-    "run_id": "2026-12-23T08:20:33.509821+00:00",
-    "executed_at": "2026-12-23T08:20:37.104229+00:00",
-    "completed_at": "2026-12-23T08:20:37.700265+00:00",
+    "run_id": "2026-12-23T12:05:34.256482+00:00",
+    "executed_at": "2026-12-23T12:05:37.952802+00:00",
+    "completed_at": "2026-12-23T12:05:39.178444+00:00",
     "scenario": "Product Portfolio Sunburst",
     "engine": "hierarchy",
     "status": "passed",
@@ -16,18 +16,18 @@
     "synthetic": true,
     "unit": "USD millions",
     "description": "Synthetic division/category/product revenue with long labels.",
-    "render_seconds": 0.4254,
-    "repeat_seconds": 0.1669,
+    "render_seconds": 0.7071,
+    "repeat_seconds": 0.5181,
     "file_sizes": {
-      "png": 455076,
-      "svg": 100639,
-      "pdf": 52697
+      "png": 534099,
+      "svg": 111873,
+      "pdf": 52561
     },
     "warnings": [],
     "checks": [
       "12 leaf values preserved",
       "root total 560 reconciles",
-      "12 visible text bounds inspected",
+      "18 visible text bounds inspected",
       "repeat-run layout/data signature matched"
     ],
     "visual_issues": "Long-name labels are selectively suppressed or called out without visible clipping.",
@@ -42,9 +42,9 @@
   },
   "last_success": {
     "id": "07",
-    "run_id": "2026-12-23T08:20:33.509821+00:00",
-    "executed_at": "2026-12-23T08:20:37.104229+00:00",
-    "completed_at": "2026-12-23T08:20:37.700265+00:00",
+    "run_id": "2026-12-23T12:05:34.256482+00:00",
+    "executed_at": "2026-12-23T12:05:37.952802+00:00",
+    "completed_at": "2026-12-23T12:05:39.178444+00:00",
     "scenario": "Product Portfolio Sunburst",
     "engine": "hierarchy",
     "status": "passed",
@@ -54,18 +54,18 @@
     "synthetic": true,
     "unit": "USD millions",
     "description": "Synthetic division/category/product revenue with long labels.",
-    "render_seconds": 0.4254,
-    "repeat_seconds": 0.1669,
+    "render_seconds": 0.7071,
+    "repeat_seconds": 0.5181,
     "file_sizes": {
-      "png": 455076,
-      "svg": 100639,
-      "pdf": 52697
+      "png": 534099,
+      "svg": 111873,
+      "pdf": 52561
     },
     "warnings": [],
     "checks": [
       "12 leaf values preserved",
       "root total 560 reconciles",
-      "12 visible text bounds inspected",
+      "18 visible text bounds inspected",
       "repeat-run layout/data signature matched"
     ],
     "visual_issues": "Long-name labels are selectively suppressed or called out without visible clipping.",

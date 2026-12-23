@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.10%2B-315F78?style=flat-square" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/version-0.3.0-5C8F7B?style=flat-square" alt="Version 0.3.0">
+  <img src="https://img.shields.io/badge/version-0.4.0-5C8F7B?style=flat-square" alt="Version 0.4.0">
   <img src="https://img.shields.io/badge/license-MIT-C96F55?style=flat-square" alt="MIT License">
   <img src="https://img.shields.io/badge/PyPI-pixcharts%20(pending)-687887?style=flat-square" alt="PyPI package pixcharts (release pending)">
 </p>
@@ -419,14 +419,25 @@ python examples/geographic_refined.py
 
 A consumer-style verification harness with 10 reproducible synthetic scenarios lives in [`playground/`](https://github.com/Tirth-byte/pix/tree/main/playground) (`python playground/run.py`). Historical before/after review scripts live under `internal/comparisons/`.
 
+### Automatic Rendering Feedback
+
+`px.flow()`, `px.hierarchy()`, `px.map()`, and `chart.save()` automatically display lightweight, stage-based progress feedback with elapsed time in interactive terminals and Jupyter notebooks, while staying completely silent in non-interactive scripts and CI:
+
+```python
+chart = px.map(values, label_mode="all", progress=False)   # disable feedback
+chart.save("india.png", progress=True)                      # force feedback
+```
+
+Progress reporting uses only the Python standard library and never interrupts rendering if the output stream is unavailable.
+
 ---
 
 ## Known Limitations
 
 - **Flow constraints:** Flows must be finite, nonnegative, and acyclic (cycles and self-loops are rejected). Links span longest-path layers without manual intermediate waypoints.
-- **Hierarchy constraints:** Thin tiles and narrow sectors are intentionally unlabeled when measured text cannot fit. Classic sunburst legends display up to 8 top-level categories and emit a `UserWarning` when additional branches are omitted. Hierarchy presentation is feature-frozen after v0.3.0.
-- **Geographic scope & boundaries:** Currently India ADM1 only (36 states/UTs). Bundled geometry is **not** a Survey of India official or legally authoritative political boundary product.
-- **Palette cardinality & accessibility:** Built-in map themes provide 8 base colors plus 4 curated overflow colors (12 total); higher cardinalities and short custom palettes emit a `UserWarning` and generate deterministic overflow colors. Color alone cannot guarantee universal separability under all forms of color-vision deficiency — three Editorial base colors (`#5C8F7B` `4.35:1`, `#B85F70` `4.28:1`, `#4D898C` `4.05:1`) fall below `4.5:1` WCAG AA normal text with either `#FFFFFF` or `#18222B` (all exceed `3.0:1`).
+- **Hierarchy constraints:** Thin tiles and narrow sectors are intentionally unlabeled when measured text cannot fit inside true curved-wedge geometry (with deterministic radial probing and metric wrapping for Ring 0 parent values). Classic sunburst legends display up to 8 top-level categories and emit a `UserWarning` when additional branches are omitted. Hierarchy presentation is feature-frozen for v0.4.0.
+- **Geographic scope & boundaries:** Currently India ADM1 only (36 states/UTs). Use `label_mode="all"` with a large figure (recommended `(14.0, 9.8)` numeric / `(14.8, 10.0)` categorical) to identify all 36 regions; compact figures emit an actionable `UserWarning` naming omitted regions. Bundled geometry is **not** a Survey of India official or legally authoritative political boundary product.
+- **Palette cardinality & accessibility:** Built-in map themes provide 8 base colors plus 4 curated overflow colors (12 total); higher cardinalities and short custom palettes emit a `UserWarning` and generate deterministic overflow colors. All 24 built-in Editorial and Midnight categorical fills achieve `>= 4.54:1` WCAG AA contrast using `#FFFFFF` vs. `#0B0E13`, though color alone cannot guarantee universal separability under all forms of color-vision deficiency.
 - **Extreme legend overflow (`GEO-4`):** Legends wider or taller than the figure emit warnings rather than automatically wrapping or splitting into multiple columns.
 - **Flow & Hierarchy palette reuse:** Diagrams with >8 nodes or >8 top-level branches cycle through the 8-color theme palette.
 - **Import namespace note:** `from pix import map` shadows Python's built-in `map()`; prefer `import pix as px`. Because the `pix` name is already taken on PyPI (empty `0.1` placeholder), installing another package that claims `site-packages/pix/` alongside `pixcharts` will conflict.
@@ -445,11 +456,11 @@ pytest
 python playground/run.py
 ```
 
-Please keep fixes scoped to the root cause, preserve existing public APIs, and add regression tests for behavior changes. Note that hierarchy and India geographic presentations are currently feature-frozen for v0.3.0; contributions there should focus on reproducible correctness, accessibility, export, or usability defects.
+Please keep fixes scoped to the root cause, preserve existing public APIs, and add regression tests for behavior changes. Note that flow, hierarchy, and India geographic presentations are feature-frozen for v0.4.0; contributions should focus on reproducible correctness, accessibility, export, or usability defects.
 
 ---
 
 ## License and Data Attribution
 
 - **Original Pix software** (source code, tests, examples, and documentation) is licensed under the **[MIT License](LICENSE)** — Copyright (c) 2026 Tirth Kavar.
-- **Bundled geographic dataset** (`src/pix/data/india_adm1.geojson`) is **not** covered by the MIT License. It is pinned geoBoundaries `gbOpen` India ADM1 (2011 boundary representation, 2023-12-12 build; listed sources: DataMeet India and the Election Commission of India), redistributed under **[CC BY 2.5 IN](src/pix/data/INDIA_ADM1_METADATA.md)**. Attribution must be retained when redistributing the package or derived boundary assets. This dataset must not be represented as an official or legally authoritative Survey of India political boundary.
+- **Bundled geographic dataset** (`src/pix/data/india_adm1.geojson`) is **not** covered by the MIT License. It is pinned geoBoundaries `gbOpen` India ADM1 (`IND-ADM1-1811400`, source updated `2023-01-19`, build `2023-12-12`; listed sources: DataMeet India and the Election Commission of India), redistributed under **[CC BY 2.5 IN](src/pix/data/INDIA_ADM1_METADATA.md)**. Attribution must be retained when redistributing the package or derived boundary assets. This dataset must not be represented as an official or legally authoritative Survey of India political boundary.

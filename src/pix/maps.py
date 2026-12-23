@@ -15,6 +15,7 @@ import pandas as pd
 from .chart import Chart
 from .geo_data import canonical_name, load_india_adm1
 from .geo_render import MISSING_DARK, MISSING_LIGHT, render_map
+from .progress import progress_scope
 from .themes import EDITORIAL, MIDNIGHT, Theme, get_theme
 
 
@@ -218,14 +219,21 @@ def map(data, *, region: str = "india", name: str = "state", value: str = "value
         subtitle: str | None = None, source: str | None = None, unit: str | None = None,
         figsize: tuple[float, float] = (9.5, 9.5), cmap: str = "YlGnBu",
         vmin: float | None = None, vmax: float | None = None, center: float | None = None,
-        show_labels: bool = True, unknown: str = "error") -> MapChart:
+        show_labels: bool = True, label_mode: str = "smart", unknown: str = "error",
+        progress: bool | str = "auto") -> MapChart:
     """Create an offline India state/UT choropleth.
 
     ``data`` may be a mapping, DataFrame, or CSV path. Region names are
     case/punctuation insensitive and common historical aliases are supported.
+    Use ``label_mode="smart"`` (default) for selective readable labels,
+    ``label_mode="all"`` to label all supplied regions (with an actionable
+    warning if the figure is too small), or ``label_mode="none"`` to hide labels.
     """
     if str(region).casefold() != "india":
         raise ValueError("Only region='india' is currently supported.")
+    if label_mode not in {"smart", "all", "none"}:
+        raise ValueError("label_mode must be 'smart', 'all', or 'none'.")
+    effective_label_mode = "none" if not show_labels else label_mode
     if unknown not in {"error", "warn"}:
         raise ValueError("unknown must be 'error' or 'warn'.")
     normalized = {}
@@ -244,33 +252,37 @@ def map(data, *, region: str = "india", name: str = "state", value: str = "value
             raise ValueError(message)
         warnings.warn(message, UserWarning, stacklevel=2)
 
-    nonmissing = [v for v in normalized.values() if v is not None]
-    if any(isinstance(v, bool) or type(v).__name__ == "bool_" for v in nonmissing):
-        raise TypeError("Map values must not be boolean.")
-    if kind is None:
-        kind = "numeric" if nonmissing and all(isinstance(v, numbers.Real) for v in nonmissing) else "categorical"
-    if kind not in {"numeric", "categorical"}:
-        raise ValueError("kind must be 'numeric' or 'categorical'.")
-    resolved_theme = get_theme(theme)
-    if kind == "numeric":
-        bad = [v for v in nonmissing if not isinstance(v, numbers.Real) or isinstance(v, bool) or not math.isfinite(float(v))]
-        if bad:
-            raise ValueError("Numeric map values must all be finite real numbers.")
-        normalized = {k: (None if v is None else float(v)) for k, v in normalized.items()}
-        category_colors = {}
-    else:
-        if any(not isinstance(v, (str, int, float)) for v in nonmissing):
-            raise ValueError("Categorical values must be strings or scalar labels.")
-        categories = sorted({str(v) for v in nonmissing}, key=lambda s: s.casefold())
-        category_colors = _assign_category_colors(categories, resolved_theme)
-        normalized = {k: (None if v is None else str(v)) for k, v in normalized.items()}
+    with progress_scope("Rendered India map", progress=progress) as status:
+        status.stage("Validating map data")
+        nonmissing = [v for v in normalized.values() if v is not None]
+        if any(isinstance(v, bool) or type(v).__name__ == "bool_" for v in nonmissing):
+            raise TypeError("Map values must not be boolean.")
+        if kind is None:
+            kind = "numeric" if nonmissing and all(isinstance(v, numbers.Real) for v in nonmissing) else "categorical"
+        if kind not in {"numeric", "categorical"}:
+            raise ValueError("kind must be 'numeric' or 'categorical'.")
+        resolved_theme = get_theme(theme)
+        if kind == "numeric":
+            bad = [v for v in nonmissing if not isinstance(v, numbers.Real) or isinstance(v, bool) or not math.isfinite(float(v))]
+            if bad:
+                raise ValueError("Numeric map values must all be finite real numbers.")
+            normalized = {k: (None if v is None else float(v)) for k, v in normalized.items()}
+            category_colors = {}
+        else:
+            if any(not isinstance(v, (str, int, float)) for v in nonmissing):
+                raise ValueError("Categorical values must be strings or scalar labels.")
+            categories = sorted({str(v) for v in nonmissing}, key=lambda s: s.casefold())
+            category_colors = _assign_category_colors(categories, resolved_theme)
+            normalized = {k: (None if v is None else str(v)) for k, v in normalized.items()}
 
-    boundaries = load_india_adm1()
-    figure, norm, layout = render_map(boundaries, normalized, kind=kind, theme=resolved_theme,
-                              title=title, subtitle=subtitle, source=source, unit=unit,
-                              figsize=figsize, cmap=cmap, vmin=vmin, vmax=vmax,
-                              center=center, category_colors=category_colors,
-                              show_labels=show_labels)
-    return MapChart(figure, data=normalized, boundaries=boundaries, kind=kind,
-                    norm=norm, category_colors=category_colors, layout=layout)
+        status.stage("Loading India boundaries")
+        boundaries = load_india_adm1()
+        status.stage("Rendering map and placing labels")
+        figure, norm, layout = render_map(boundaries, normalized, kind=kind, theme=resolved_theme,
+                                  title=title, subtitle=subtitle, source=source, unit=unit,
+                                  figsize=figsize, cmap=cmap, vmin=vmin, vmax=vmax,
+                                  center=center, category_colors=category_colors,
+                                  show_labels=show_labels, label_mode=effective_label_mode)
+        return MapChart(figure, data=normalized, boundaries=boundaries, kind=kind,
+                        norm=norm, category_colors=category_colors, layout=layout)
 

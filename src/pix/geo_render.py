@@ -188,7 +188,8 @@ def _position_numeric_colorbar(fig, cax, guide_x: float, *, right_margin: float 
     return bbox
 
 
-def _measure_reflow_width_px(fig, ax, labels, obstacle_px: Bbox, *, min_width_px: float) -> float | None:
+def _measure_reflow_width_px(fig, ax, labels, obstacle_px: Bbox, *, min_width_px: float,
+                             warn_min_width: bool = True) -> float | None:
     """Return the required axes width in pixels to clear obstacle_px, or None if clear."""
     renderer = fig.canvas.get_renderer()
     slack_px = renderer.points_to_pixels(1.5)
@@ -221,12 +222,13 @@ def _measure_reflow_width_px(fig, ax, labels, obstacle_px: Bbox, *, min_width_px
     if required_width_px is None:
         return None
     if required_width_px < min_width_px:
-        warnings.warn(
-            "Figure dimensions are too tight to allocate full space for both the map "
-            "and side guide without shrinking below the minimum map width.",
-            UserWarning,
-            stacklevel=3,
-        )
+        if warn_min_width:
+            warnings.warn(
+                "Figure dimensions are too tight to allocate full space for both the map "
+                "and side guide without shrinking below the minimum map width.",
+                UserWarning,
+                stacklevel=3,
+            )
         return min_width_px
     return required_width_px
 
@@ -235,7 +237,8 @@ def render_map(boundaries, values: Mapping[str, Any], *, kind: str, theme: Theme
                title: str | None, subtitle: str | None, source: str | None,
                unit: str | None, figsize: tuple[float, float], cmap: str,
                vmin: float | None, vmax: float | None, center: float | None,
-               category_colors: Mapping[str, str], show_labels: bool):
+               category_colors: Mapping[str, str], show_labels: bool,
+               label_mode: str = "smart"):
     numeric = [float(value) for value in values.values() if value is not None] if kind == "numeric" else []
     norm = None
     colorizer = None
@@ -270,14 +273,24 @@ def render_map(boundaries, values: Mapping[str, Any], *, kind: str, theme: Theme
         for part in _parts(row.geometry):
             patches.append(MplPolygon(list(part.exterior.coords), closed=True))
             colors.append(color)
-    collection = PatchCollection(patches, facecolors=colors, edgecolors=theme.background,
-                                  linewidths=.62 if compact else .72, antialiased=True, zorder=1)
+    # Subtle hairline border so pale numeric fills and tiny islands remain clearly
+    # delineated against the light Editorial paper background or dark Midnight ground.
+    border_color = "#1B2230" if theme.name == "midnight" else "#C9C4B8"
+    collection = PatchCollection(patches, facecolors=colors, edgecolors=border_color,
+                                  linewidths=.58 if compact else .68, antialiased=True, zorder=1)
     ax.add_collection(collection)
     minx, miny, maxx, maxy = boundaries.total_bounds
     width, height = maxx - minx, maxy - miny
-    lane = .17 if show_labels and not compact else (.12 if show_labels else .025)
+    if label_mode == "all":
+        lane = 0.26 if not compact else 0.20
+    elif label_mode == "smart" and not compact:
+        lane = 0.20
+    elif label_mode == "smart":
+        lane = 0.12
+    else:
+        lane = 0.025
     ax.set_xlim(minx - lane * width, maxx + lane * width)
-    ax.set_ylim(miny - .018 * height, maxy + .018 * height)
+    ax.set_ylim(miny - .035 * height, maxy + .035 * height)
     ax.set_aspect("equal")
 
     legend_obj = None
@@ -301,39 +314,6 @@ def render_map(boundaries, values: Mapping[str, Any], *, kind: str, theme: Theme
         guide_px.y1 + gutter_px * 0.6,
     )
 
-    label_layout = []
-    if show_labels:
-        label_layout = place_map_labels(
-            fig, ax, boundaries, values, row_color, value_text=_fmt, luminance=_luminance,
-            foreground=theme.foreground, muted=theme.muted, unit=unit, compact=compact,
-            external_values=kind == "numeric", background=theme.background,
-        )
-
-    min_width_px = fig.bbox.width * 0.28
-    for attempt in range(2):
-        fig.canvas.draw()
-        required_width_px = _measure_reflow_width_px(
-            fig, ax, label_layout, obstacle_px, min_width_px=min_width_px,
-        )
-        if required_width_px is None:
-            break
-        eff_ax_fig = ax.get_position()
-        new_width_fig = required_width_px / fig.bbox.width
-        ax.set_position((eff_ax_fig.x0, map_rect[1], new_width_fig, map_rect[3]))
-        for artist in list(ax.texts):
-            artist.remove()
-        for line in list(ax.lines):
-            line.remove()
-        fig.canvas.draw()
-        if not show_labels:
-            break
-        label_layout = place_map_labels(
-            fig, ax, boundaries, values, row_color, value_text=_fmt, luminance=_luminance,
-            foreground=theme.foreground, muted=theme.muted, unit=unit, compact=compact,
-            external_values=kind == "numeric", obstacle_boxes=(obstacle_px,) if attempt == 1 else (),
-            background=theme.background,
-        )
-
     title_size = 17 if compact else (21 if figsize[0] / figsize[1] > 1.3 else 22)
     subtitle_size = 8.2 if compact else 9.5
     title_artist = None
@@ -354,14 +334,6 @@ def render_map(boundaries, values: Mapping[str, Any], *, kind: str, theme: Theme
                                          family=FONT, color=theme.muted)
 
     missing = sum(1 for region_name in boundaries["name"] if values.get(region_name) is None)
-    guide_bounds = None
-    if kind == "numeric":
-        assert cax is not None
-        guide_bounds = cax.get_position().bounds
-    else:
-        assert legend_bbox_fig is not None
-        guide_bounds = legend_bbox_fig.bounds
-
     missing_handle = Patch(facecolor=MISSING_DARK if theme.name == "midnight" else MISSING_LIGHT,
                            edgecolor=theme.muted, linewidth=.45)
     missing_legend = fig.legend([missing_handle], [f"No data · {missing}"], loc="lower left",
@@ -376,7 +348,7 @@ def render_map(boundaries, values: Mapping[str, Any], *, kind: str, theme: Theme
         source_artist = _measured_text(fig, .055, .068 if compact else .040, source,
                                        fontsize=note_size, minimum=5.8 if compact else 6.2,
                                        family=FONT, color=theme.muted, va="bottom")
-    boundary_note = ("Boundaries: geoBoundaries IND ADM1 (2011 boundary; 2023 build), CC BY 2.5 IN. "
+    boundary_note = ("Boundaries: geoBoundaries IND ADM1 (source updated 2023-01-19; build 2023-12-12), CC BY 2.5 IN. "
                      + ("\n" if compact else "")
                      + "Not verified as Survey of India official boundary data.")
     boundary_artist = _measured_text(
@@ -385,6 +357,127 @@ def render_map(boundaries, values: Mapping[str, Any], *, kind: str, theme: Theme
         minimum=5.8 if compact else 6.0, family=FONT, linespacing=1.25,
         color=theme.muted, va="bottom",
     )
+
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    header_boxes = [
+        artist.get_window_extent(renderer)
+        for artist in (title_artist, subtitle_artist)
+        if artist is not None
+    ]
+    footer_boxes = [
+        artist.get_window_extent(renderer)
+        for artist in (missing_legend, source_artist, boundary_artist)
+        if artist is not None
+    ]
+    top_limit_px = min((b.y0 for b in header_boxes), default=fig.bbox.y1)
+    bottom_limit_px = max((b.y1 for b in footer_boxes), default=fig.bbox.y0)
+    text_pad_px = renderer.points_to_pixels(4.0)
+    text_obstacles = tuple(
+        Bbox.from_extents(b.x0 - text_pad_px, b.y0 - text_pad_px, b.x1 + text_pad_px, b.y1 + text_pad_px)
+        for b in (*header_boxes, *footer_boxes)
+    )
+
+    label_layout = []
+    if label_mode != "none":
+        label_layout = place_map_labels(
+            fig, ax, boundaries, values, row_color, value_text=_fmt, luminance=_luminance,
+            foreground=theme.foreground, muted=theme.muted, unit=unit, compact=compact,
+            external_values=True, obstacle_boxes=text_obstacles,
+            top_limit_px=top_limit_px, bottom_limit_px=bottom_limit_px,
+            background=theme.background,
+            label_mode=label_mode, warn_unplaced=False,
+        )
+
+    min_width_px = fig.bbox.width * 0.28
+    did_reflow = False
+    for attempt in range(2):
+        fig.canvas.draw()
+        required_width_px = _measure_reflow_width_px(
+            fig, ax, label_layout, obstacle_px, min_width_px=min_width_px,
+            warn_min_width=(attempt == 1 or label_mode == "none"),
+        )
+        if required_width_px is None:
+            break
+        did_reflow = True
+        eff_ax_fig = ax.get_position()
+        new_width_fig = required_width_px / fig.bbox.width
+        ax.set_position((eff_ax_fig.x0, map_rect[1], new_width_fig, map_rect[3]))
+        for artist in list(ax.texts):
+            artist.remove()
+        for line in list(ax.lines):
+            line.remove()
+        fig.canvas.draw()
+        if label_mode == "none":
+            break
+        pass_obstacles = (obstacle_px, *text_obstacles) if attempt == 1 else text_obstacles
+        label_layout = place_map_labels(
+            fig, ax, boundaries, values, row_color, value_text=_fmt, luminance=_luminance,
+            foreground=theme.foreground, muted=theme.muted, unit=unit, compact=compact,
+            external_values=True, obstacle_boxes=pass_obstacles,
+            top_limit_px=top_limit_px, bottom_limit_px=bottom_limit_px,
+            background=theme.background, label_mode=label_mode,
+            warn_unplaced=(attempt == 1 and label_mode != "all"),
+        )
+    if label_mode == "all":
+        placed_names = {item.name for item in label_layout}
+        supplied_names = [
+            region_name for region_name in boundaries["name"]
+            if values.get(region_name) is not None
+        ]
+        missing_names = sorted(name for name in supplied_names if name not in placed_names)
+        if missing_names:
+            sample = ", ".join(missing_names[:6])
+            suffix = f" (+{len(missing_names) - 6} more)" if len(missing_names) > 6 else ""
+            rec = "(14.8, 10.0)" if kind == "categorical" else "(13.5, 9.8)"
+            warnings.warn(
+                f"label_mode='all' could not place {len(missing_names)} region label(s) without "
+                f"overlap or clipping at figsize={tuple(round(v, 1) for v in figsize)}: "
+                f"{sample}{suffix}. Use a larger figsize (recommended: {rec} or larger).",
+                UserWarning,
+                stacklevel=3,
+            )
+
+    # In complete-label mode, tighten any excess horizontal gap between the rightmost
+    # placed callout and the side guide so the map, callout lanes, and guide read as one
+    # cohesive composition (never pulling the guide left past the callout lane).
+    if label_mode == "all" and not compact and label_layout:
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        to_figure = fig.transFigure.inverted()
+        right_edge_px = max(
+            max(Bbox.from_bounds(*lb.name_bounds).x1,
+                Bbox.from_bounds(*lb.value_bounds).x1 if lb.value_bounds else 0.0)
+            for lb in label_layout
+        )
+        map_right_px = ax.transData.transform((maxx, 0.0))[0]
+        content_right_fig = max(right_edge_px, map_right_px) / fig.bbox.width
+        desired_guide_x = min(0.86, content_right_fig + 0.036)
+        if kind == "numeric" and cax is not None:
+            pos = cax.get_position()
+            cur_left = guide_footprint_fig.x0
+            delta = desired_guide_x - cur_left
+            if delta < -0.02:
+                cax.set_position((pos.x0 + delta, pos.y0, pos.width, pos.height))
+                fig.canvas.draw()
+                guide_footprint_fig = _colorbar_footprint_px(fig, cax).transformed(to_figure)
+        elif kind == "categorical" and legend_obj is not None:
+            cur_left = legend_bbox_fig.x0
+            delta = desired_guide_x - cur_left
+            if delta < -0.02:
+                new_anchor_x = max(0.02, guide_x + delta)
+                legend_obj.set_bbox_to_anchor((new_anchor_x, .52), transform=fig.transFigure)
+                fig.canvas.draw()
+                legend_bbox_fig = legend_obj.get_window_extent(renderer).transformed(to_figure)
+                guide_footprint_fig = legend_bbox_fig
+
+    guide_bounds = None
+    if kind == "numeric":
+        assert cax is not None
+        guide_bounds = cax.get_position().bounds
+    else:
+        assert legend_bbox_fig is not None
+        guide_bounds = legend_bbox_fig.bounds
     fig.canvas.draw()
     to_figure = fig.transFigure.inverted()
     renderer = fig.canvas.get_renderer()

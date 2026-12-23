@@ -328,6 +328,63 @@ def _inside(outer, inner, pad: float = 1.5) -> bool:
     )
 
 
+def _text_inside_wedge(axis, renderer, text_artist, wedge: Wedge, *, pad_px: float = 2.0, samples_per_edge: int = 9) -> bool:
+    """Return True only when the entire rotated text block fits strictly inside the curved wedge."""
+    rot = text_artist.get_rotation()
+    ang = math.radians(rot)
+    cos_a, sin_a = math.cos(ang), math.sin(ang)
+    prop = text_artist.get_fontproperties()
+    raw_ls = getattr(text_artist, "_linespacing", 1.05)
+    ls = float(raw_ls) if isinstance(raw_ls, (int, float)) else 1.05
+    w_px, h_px = _measure(renderer, text_artist.get_text(), prop, linespacing=ls)
+    ha = text_artist.get_horizontalalignment()
+    va = text_artist.get_verticalalignment()
+    ax_px, ay_px = axis.transData.transform(text_artist.get_position())
+    x0, x1 = (-w_px / 2, w_px / 2) if ha == "center" else ((0.0, w_px) if ha == "left" else (-w_px, 0.0))
+    y0, y1 = (-h_px / 2, h_px / 2) if va == "center" else ((0.0, h_px) if va == "bottom" else (-h_px, 0.0))
+
+    origin = axis.transData.transform((0.0, 0.0))
+    unit_px = abs(axis.transData.transform((1.0, 0.0))[0] - origin[0])
+    pad_data = pad_px / max(unit_px, 1e-6)
+    cx, cy = wedge.center
+    r1 = wedge.r - pad_data
+    r0 = max(0.0, wedge.r - wedge.width + pad_data)
+    if r1 <= r0:
+        return False
+    span = (wedge.theta2 - wedge.theta1) % 360.0
+    if span == 0.0 and wedge.theta2 > wedge.theta1:
+        span = 360.0
+    full_circle = span >= 359.99
+    t1 = wedge.theta1 % 360.0
+
+    inv = axis.transData.inverted()
+    edges = (
+        ((x0, y0), (x1, y0)),
+        ((x1, y0), (x1, y1)),
+        ((x1, y1), (x0, y1)),
+        ((x0, y1), (x0, y0)),
+    )
+    for (sx, sy), (ex, ey) in edges:
+        for k in range(samples_per_edge):
+            t = k / max(1, samples_per_edge - 1)
+            lx = sx + (ex - sx) * t
+            ly = sy + (ey - sy) * t
+            rx = ax_px + lx * cos_a - ly * sin_a
+            ry = ay_px + lx * sin_a + ly * cos_a
+            dx_d, dy_d = inv.transform((rx, ry))
+            dx, dy = dx_d - cx, dy_d - cy
+            r = math.hypot(dx, dy)
+            if r < r0 or r > r1:
+                return False
+            if not full_circle:
+                deg = math.degrees(math.atan2(dy, dx)) % 360.0
+                rel = (deg - t1) % 360.0
+                pad_deg = math.degrees(pad_data / max(r, 1e-6))
+                if rel < pad_deg or rel > span - pad_deg:
+                    return False
+    return True
+
+
 def _resolve_callout_y(items: list[tuple[object, float, float]], minimum_gap: float = 0.13) -> dict[Hashable, float]:
     """Resolve exterior callout collisions independently on each side."""
     resolved: dict[Hashable, float] = {}
@@ -504,7 +561,7 @@ def _render_story_treemap(
                 px, py = _display_to_data(axis, x_px, cursor_y)
                 percent_artist = axis.text(
                     px, py, percent_text, ha="left", va="top", fontproperties=percent_prop,
-                    color=color, alpha=0.78, zorder=6,
+                    color=color, alpha=0.82, zorder=6,
                 )
                 _set_text_metadata(
                     percent_artist, role="primary_percentage", patch=patch,
@@ -512,7 +569,32 @@ def _render_story_treemap(
                 )
                 figure.canvas.draw()
                 block_bounds = Bbox.union([block_bounds, percent_artist.get_window_extent(renderer)])
-            reserved.append(block_bounds.expanded(1.05, 1.08))
+            # Subtle fill-matched shield breaks child divider lines cleanly behind
+            # parent typography without changing any proportional rectangle geometry.
+            shield_pad_x = renderer.points_to_pixels(2.4)
+            shield_pad_y = renderer.points_to_pixels(1.8)
+            edge_inset = renderer.points_to_pixels(1.4)
+            sx0 = max(bounds.x0 + edge_inset, block_bounds.x0 - shield_pad_x)
+            sy0 = max(bounds.y0 + edge_inset, block_bounds.y0 - shield_pad_y)
+            sx1 = min(bounds.x1 - edge_inset, block_bounds.x1 + shield_pad_x)
+            sy1 = min(bounds.y1 - edge_inset, block_bounds.y1 + shield_pad_y)
+            if sx1 > sx0 and sy1 > sy0:
+                dx0, dy0 = _display_to_data(axis, sx0, sy0)
+                dx1, dy1 = _display_to_data(axis, sx1, sy1)
+                shield_fill = _mix(branch_colors[node.id], style.background, 0.54)
+                shield = FancyBboxPatch(
+                    (dx0, dy0), dx1 - dx0, dy1 - dy0,
+                    boxstyle="round,pad=0,rounding_size=0.004",
+                    facecolor=shield_fill, edgecolor="none",
+                    alpha=0.95, zorder=5.4,
+                )
+                shield._pix_label_shield = True
+                shield.set_clip_path(patch)
+                axis.add_patch(shield)
+                shield_px = Bbox.from_extents(sx0, sy0, sx1, sy1)
+                reserved.append(shield_px.expanded(1.03, 1.05))
+            else:
+                reserved.append(block_bounds.expanded(1.05, 1.08))
 
         density_threshold = design.label_density[{"minimal": 0, "balanced": 1, "detailed": 2}[detail]]
         for rectangle in sorted(layout.rectangles, key=lambda item: (item.depth, item.value)):
@@ -857,104 +939,164 @@ def _render_story_sunburst(
                 continue
             name, name_prop, name_width, name_height = name_fit
             percentage = node.value / total * 100
-            metric = formatter(node.value)
+            metric_single = formatter(node.value)
             if show_percentages:
-                metric += f" · {percentage:.1f}%"
-            metric_fit = _fit_measured_text(
-                renderer, metric, style,
-                max_width=arc_pixels * 0.90, max_height=ring_pixels * 0.88,
-                preferred=typography.percentage * min(1.2, primary_scale),
-                minimum=typography.minimum, maximum=10.0, max_lines=1,
-            )
-            include_metric = bool(show_values and metric_fit)
-            metric_gap = renderer.points_to_pixels(6.0)
-            if include_metric:
-                _, value_prop, metric_width, metric_height = metric_fit
-                include_metric = name_height + metric_height + metric_gap <= ring_pixels * 0.88
-            block_height = name_height + (metric_height + metric_gap if include_metric else 0)
-            if name_width > arc_pixels * 0.90 or block_height > ring_pixels * 0.90:
-                continue
-            radians = math.radians(midpoint)
-            center_x = radius * math.cos(radians)
-            center_y = radius * math.sin(radians)
-            center_px = axis.transData.transform((center_x, center_y))
-            name_y_px = center_px[1] + (metric_height + metric_gap) * 0.5 if include_metric else center_px[1]
-            nx, ny = _display_to_data(axis, center_px[0], name_y_px)
+                metric_single += f" · {percentage:.1f}%"
+            metric_candidates: list[str] = [metric_single]
+            if show_percentages:
+                metric_candidates.append(f"{formatter(node.value)}\n{percentage:.1f}%")
+
             color = _text_color(fills[node.id], style)
-            name_artist = axis.text(
-                nx, ny, name, ha="center", va="center", fontproperties=name_prop,
-                linespacing=0.96, color=color, zorder=5,
-            )
-            _set_text_metadata(name_artist, role="primary_group", patch=patches[node.id], node_id=node.id)
-            figure.canvas.draw()
-            name_bounds = name_artist.get_window_extent(renderer)
-            if not _inside(patches[node.id].get_window_extent(renderer), name_bounds, pad=0.5) or any(
-                _overlaps(name_bounds, item, pad=1.0) for item in occupied
-            ):
-                name_artist.remove()
-                continue
-            previous_occupied = list(occupied)
-            occupied.append(name_bounds)
-            labeled_primary.add(node.id)
-            if include_metric:
-                mx, my = _display_to_data(
-                    axis, center_px[0],
-                    center_px[1] - (name_height + metric_gap) * 0.5,
-                )
-                metric_artist = axis.text(
-                    mx, my, metric, ha="center", va="center", fontproperties=value_prop,
-                    color=color, zorder=5,
-                )
-                _set_text_metadata(
-                    metric_artist, role="primary_metric", patch=patches[node.id],
-                    node_id=node.id, percentage=percentage if show_percentages else None, value=node.value,
-                )
-                figure.canvas.draw()
-                metric_bounds = metric_artist.get_window_extent(renderer)
-                if not _inside(patches[node.id].get_window_extent(renderer), metric_bounds, pad=0.5) or any(
-                    _overlaps(metric_bounds, item, pad=1.0) for item in previous_occupied
-                ):
-                    metric_artist.remove()
-                else:
-                    occupied.append(metric_bounds)
+            radians = math.radians(midpoint)
+            metric_gap = renderer.points_to_pixels(5.5)
+            base_pref_metric = typography.percentage * min(1.2, primary_scale)
+
+            # Deterministic radial probe order: default 0.60 first, then wider outer positions,
+            # then slightly inner positions. Keeps name+value paired strictly inside the wedge.
+            radial_fractions = (0.60, 0.66, 0.72, 0.54, 0.48)
+            placed_pair = False
+            if show_values:
+                for cand_metric in metric_candidates:
+                    max_m_lines = 2 if "\n" in cand_metric else 1
+                    cand_m_fit = _fit_measured_text(
+                        renderer, cand_metric, style,
+                        max_width=arc_pixels * 0.90, max_height=ring_pixels * 0.88,
+                        preferred=base_pref_metric,
+                        minimum=typography.minimum, maximum=10.0,
+                        max_lines=max_m_lines, linespacing=0.98,
+                    )
+                    if cand_m_fit is None:
+                        continue
+                    m_text, value_prop, _, metric_height = cand_m_fit
+                    if name_height + metric_height + metric_gap > ring_pixels * 0.90:
+                        continue
+                    for r_frac in radial_fractions:
+                        probe_r = sector.r0 + r_frac * (sector.r1 - sector.r0)
+                        probe_px = axis.transData.transform((probe_r * math.cos(radians), probe_r * math.sin(radians)))
+                        name_y_px = probe_px[1] + (metric_height + metric_gap) * 0.5
+                        metric_y_px = probe_px[1] - (name_height + metric_gap) * 0.5
+                        nx, ny = _display_to_data(axis, probe_px[0], name_y_px)
+                        mx, my = _display_to_data(axis, probe_px[0], metric_y_px)
+                        name_artist = axis.text(
+                            nx, ny, name, ha="center", va="center", fontproperties=name_prop,
+                            linespacing=0.96, color=color, zorder=5,
+                        )
+                        _set_text_metadata(name_artist, role="primary_group", patch=patches[node.id], node_id=node.id)
+                        metric_artist = axis.text(
+                            mx, my, m_text, ha="center", va="center", fontproperties=value_prop,
+                            linespacing=0.98, color=color, zorder=5,
+                        )
+                        _set_text_metadata(
+                            metric_artist, role="primary_metric", patch=patches[node.id],
+                            node_id=node.id, percentage=percentage if show_percentages else None, value=node.value,
+                        )
+                        figure.canvas.draw()
+                        name_bounds = name_artist.get_window_extent(renderer)
+                        metric_bounds = metric_artist.get_window_extent(renderer)
+                        if (
+                            _text_inside_wedge(axis, renderer, name_artist, patches[node.id], pad_px=2.2)
+                            and _text_inside_wedge(axis, renderer, metric_artist, patches[node.id], pad_px=2.2)
+                            and not _overlaps(name_bounds, metric_bounds, pad=1.0)
+                            and not any(_overlaps(name_bounds, item, pad=1.0) for item in occupied)
+                            and not any(_overlaps(metric_bounds, item, pad=1.0) for item in occupied)
+                        ):
+                            occupied.append(name_bounds)
+                            occupied.append(metric_bounds)
+                            labeled_primary.add(node.id)
+                            placed_pair = True
+                            break
+                        name_artist.remove()
+                        metric_artist.remove()
+                    if placed_pair:
+                        break
+
+            if not placed_pair:
+                # Safe fallback: place the primary name alone if no valid (name + metric) pair fits.
+                for r_frac in radial_fractions:
+                    probe_r = sector.r0 + r_frac * (sector.r1 - sector.r0)
+                    probe_px = axis.transData.transform((probe_r * math.cos(radians), probe_r * math.sin(radians)))
+                    nx, ny = _display_to_data(axis, probe_px[0], probe_px[1])
+                    name_artist = axis.text(
+                        nx, ny, name, ha="center", va="center", fontproperties=name_prop,
+                        linespacing=0.96, color=color, zorder=5,
+                    )
+                    _set_text_metadata(name_artist, role="primary_group", patch=patches[node.id], node_id=node.id)
+                    figure.canvas.draw()
+                    name_bounds = name_artist.get_window_extent(renderer)
+                    if _text_inside_wedge(axis, renderer, name_artist, patches[node.id], pad_px=2.2) and not any(
+                        _overlaps(name_bounds, item, pad=1.0) for item in occupied
+                    ):
+                        occupied.append(name_bounds)
+                        labeled_primary.add(node.id)
+                        break
+                    name_artist.remove()
             continue
 
         if span < 5.5:
             continue
         preferred = 7.0 + min(arc_pixels, ring_pixels) / (65.0 if sector.ring == 1 else 82.0)
+        rotation_default = _upright_rotation(midpoint)
+        # Allow radial/tangential fit AND check a clean 2-line wrap or upright rotation so wide
+        # side wedges (e.g. near 0° or 180°) stay fully contained inside the curved annulus.
+        placed_sector = False
         label_fit = _fit_measured_text(
             renderer, node.label, style,
             max_width=max(0.0, arc_pixels - 8), max_height=max(0.0, ring_pixels - 4),
             preferred=preferred, minimum=typography.minimum,
             maximum=11.5 if sector.ring == 1 else 10.5,
-            weight="bold" if sector.ring == 1 else "normal", max_lines=1,
+            weight="bold" if sector.ring == 1 else "normal", max_lines=2, linespacing=0.98,
         )
         if label_fit is None:
             continue
         label, prop, label_width, label_height = label_fit
-        rotation = _upright_rotation(midpoint)
-        if abs(rotation) > 48:
-            if span >= 25 and label_width < arc_pixels * 0.70:
-                rotation = 0.0
-            else:
-                continue
+        candidates_rot: list[tuple[str, float]] = [(label, rotation_default)]
+        if abs(rotation_default) > 48:
+            if span >= 25 and label_width < ring_pixels * 0.85:
+                candidates_rot.insert(0, (label, 0.0))
+            elif label_fit is not None:
+                # Also try clean 2-line horizontal wrap for wide side sectors.
+                wrap2 = _fit_measured_text(
+                    renderer, node.label, style,
+                    max_width=max(0.0, ring_pixels - 6), max_height=max(0.0, arc_pixels - 6),
+                    preferred=min(preferred, 9.5), minimum=typography.minimum,
+                    maximum=10.5, weight="bold" if sector.ring == 1 else "normal",
+                    max_lines=2, linespacing=0.98,
+                )
+                if wrap2 is not None:
+                    candidates_rot.insert(0, (wrap2[0], 0.0))
         radians = math.radians(midpoint)
         x = radius * math.cos(radians)
         y = radius * math.sin(radians)
-        artist = axis.text(
-            x, y, label, ha="center", va="center", rotation=rotation,
-            rotation_mode="anchor", fontproperties=prop,
-            color=_text_color(fills[node.id], style), zorder=5,
-        )
-        _set_text_metadata(artist, role="secondary_group" if sector.ring == 1 else "sector", patch=patches[node.id], node_id=node.id)
-        figure.canvas.draw()
-        artist_bounds = artist.get_window_extent(renderer)
-        if not _inside(patches[node.id].get_window_extent(renderer), artist_bounds, pad=0.5) or any(
-            _overlaps(artist_bounds, item, pad=1.0) for item in occupied
-        ):
+        for cand_text, cand_rot in candidates_rot:
+            cand_prop = prop
+            if cand_text != label:
+                cand_fit = _fit_measured_text(
+                    renderer, node.label, style,
+                    max_width=max(0.0, ring_pixels - 6), max_height=max(0.0, arc_pixels - 6),
+                    preferred=min(preferred, 9.5), minimum=typography.minimum,
+                    maximum=10.5, weight="bold" if sector.ring == 1 else "normal",
+                    max_lines=2, linespacing=0.98,
+                )
+                if cand_fit is None:
+                    continue
+                cand_text, cand_prop, _, _ = cand_fit
+            artist = axis.text(
+                x, y, cand_text, ha="center", va="center", rotation=cand_rot,
+                rotation_mode="anchor", fontproperties=cand_prop,
+                linespacing=0.98, color=_text_color(fills[node.id], style), zorder=5,
+            )
+            _set_text_metadata(artist, role="secondary_group" if sector.ring == 1 else "sector", patch=patches[node.id], node_id=node.id)
+            figure.canvas.draw()
+            artist_bounds = artist.get_window_extent(renderer)
+            if _text_inside_wedge(axis, renderer, artist, patches[node.id], pad_px=2.0) and not any(
+                _overlaps(artist_bounds, item, pad=1.0) for item in occupied
+            ):
+                occupied.append(artist_bounds)
+                placed_sector = True
+                break
             artist.remove()
-        else:
-            occupied.append(artist_bounds)
+        if not placed_sector:
+            continue
 
     # Very small primary divisions must remain identifiable. Editorial modes
     # use a restrained exterior fallback instead of shrinking type below the
@@ -1082,19 +1224,35 @@ def render_treemap(
         axis.add_patch(patch)
         patches[node.id] = patch
 
-    for rectangle in layout.rectangles:
+    _add_heading(figure, title, subtitle, style)
+    _add_notes(figure, source, footer, style)
+    figure.canvas.draw()
+    renderer = figure.canvas.get_renderer()
+    top_edge = 0.94
+    if title or subtitle:
+        heading_min_y = min(
+            t.get_window_extent(renderer).y0 for t in figure.texts if not t.get_text().startswith("Source:")
+        ) / figure.bbox.height
+        top_edge = min(0.835, max(0.62, heading_min_y - 0.025))
+    figure.subplots_adjust(left=0.055, right=0.945, bottom=0.065, top=top_edge)
+    figure.canvas.draw()
+    renderer = figure.canvas.get_renderer()
+
+    occupied_classic: list[Bbox] = []
+    # Place parent group headers first so children can measure clearance against them.
+    ordered_rects = sorted(layout.rectangles, key=lambda r: (0 if node_lookup[r.node_id].children else 1, r.depth, -r.area))
+    for rectangle in ordered_rects:
         node = node_lookup[rectangle.node_id]
         if label_mode == "none":
             continue
+        patch = patches[node.id]
+        bounds = patch.get_window_extent(renderer)
         area = rectangle.area
-        tile_width_points = rectangle.width * axis_width_points
-        tile_height_points = rectangle.height * axis_height_points
+        tile_width_points = bounds.width * 72.0 / figure.dpi
+        tile_height_points = bounds.height * 72.0 / figure.dpi
         if tile_width_points < 34 or tile_height_points < 22 or area < 0.0025:
             continue
         is_group = bool(node.children)
-        # Layout reserves a header band only for groups above these normalized
-        # dimensions. Keep rendering eligibility aligned with that rule so a
-        # narrow group title can never collide with its first child.
         if is_group and (rectangle.width <= 0.11 or rectangle.height <= 0.09 or tile_width_points < 70 or tile_height_points < 31):
             continue
         if is_group and rectangle.depth > 1 and area < 0.045:
@@ -1104,64 +1262,83 @@ def render_treemap(
         density_threshold = design.label_density[{"minimal": 0, "balanced": 1, "detailed": 2}[detail]]
         if label_mode == "smart" and not is_group and share < density_threshold:
             continue
-        color = _text_color(fills[node.id], style)
-        pad_x = min(0.012, rectangle.width * 0.06)
-        pad_y = min(0.014, rectangle.height * 0.08)
-        if is_group:
-            font_size = design.typography.branch if rectangle.depth <= 1 else design.typography.group
-        else:
-            font_size = min(design.typography.leaf_max, max(design.typography.minimum, 7.1 + math.sqrt(area) * 6.7))
-        available_width = tile_width_points - 12
-        max_characters = int(available_width / (font_size * 0.57))
-        label = _fit_lines(node.label, max_characters, 2)
-        if label is None:
-            continue
-        line_count = label.count("\n") + 1
-        label_height_points = line_count * font_size * 1.12
-        if label_height_points + 8 > tile_height_points:
-            continue
-        text = axis.text(
-            rectangle.x + pad_x,
-            rectangle.y + rectangle.height - pad_y,
-            label,
-            ha="left", va="top", fontsize=font_size,
-            fontweight="bold" if is_group else "normal", color=color, linespacing=1.05,
-            zorder=4, clip_on=True,
-            bbox={
-                "boxstyle": "round,pad=0.22,rounding_size=0.08",
-                "facecolor": fills[node.id],
-                "edgecolor": "none",
-                "alpha": 0.0,
-            },
-        )
-        text.set_clip_path(patches[node.id])
-        text._pix_region_patch = patches[node.id]
-        text._pix_role = "group" if is_group else "leaf"
-        tracked_text.append((text, patches[node.id]))
-        value_font_size = max(design.typography.minimum, font_size - 1.6)
-        remaining_height = tile_height_points - label_height_points - 12
-        value_label = formatter(node.value)
-        value_width = len(value_label) * value_font_size * 0.56
-        if show_values and not is_group and remaining_height >= value_font_size * 1.2 and value_width <= available_width:
-            value_y = rectangle.y + rectangle.height - pad_y - line_count * font_size / (figsize[1] * 72) * 1.25
-            value_text = axis.text(
-                rectangle.x + pad_x, value_y, formatter(node.value),
-                ha="left", va="top", fontsize=value_font_size,
-                color=color, alpha=0.82, zorder=4, clip_on=True,
-            )
-            value_text.set_clip_path(patches[node.id])
-            value_text._pix_region_patch = patches[node.id]
-            value_text._pix_role = "value"
-            tracked_text.append((value_text, patches[node.id]))
 
-    _add_heading(figure, title, subtitle, style)
-    _add_notes(figure, source, footer, style)
-    figure.subplots_adjust(left=0.055, right=0.945, bottom=0.065, top=0.835 if (title or subtitle) else 0.94)
-    figure.canvas.draw()
-    renderer = figure.canvas.get_renderer()
-    for text, patch in tracked_text:
-        if not _inside(patch.get_window_extent(renderer), text.get_window_extent(renderer)):
+        pad_x_px = min(renderer.points_to_pixels(5.5), max(3.0, bounds.width * 0.06))
+        pad_y_px = min(renderer.points_to_pixels(4.5), max(3.0, bounds.height * 0.08))
+        max_width_px = max(0.0, bounds.width - 2 * pad_x_px)
+        max_height_px = max(0.0, bounds.height - 2 * pad_y_px)
+        if is_group:
+            preferred = design.typography.branch if rectangle.depth <= 1 else design.typography.group
+            minimum = max(design.typography.minimum, 7.0)
+            maximum = preferred + 1.0
+            weight = "bold"
+        else:
+            preferred = min(design.typography.leaf_max, max(design.typography.minimum, 7.1 + math.sqrt(area) * 6.7))
+            minimum = design.typography.minimum
+            maximum = design.typography.leaf_max
+            weight = "normal"
+
+        name_fit = _fit_measured_text(
+            renderer, node.label, style,
+            max_width=max_width_px, max_height=max_height_px,
+            preferred=preferred, minimum=minimum, maximum=maximum,
+            weight=weight, max_lines=2, linespacing=1.02,
+        )
+        if name_fit is None:
+            continue
+        label, name_prop, _, name_height_px = name_fit
+        color = _text_color(fills[node.id], style)
+        x_px = bounds.x0 + pad_x_px
+        y_px = bounds.y1 - pad_y_px
+        nx, ny = _display_to_data(axis, x_px, y_px)
+        text = axis.text(
+            nx, ny, label, ha="left", va="top", fontproperties=name_prop,
+            color=color, linespacing=1.02, zorder=4, clip_on=True,
+        )
+        text.set_clip_path(patch)
+        text._pix_region_patch = patch
+        text._pix_role = "group" if is_group else "leaf"
+        figure.canvas.draw()
+        name_bounds = text.get_window_extent(renderer)
+        if not _inside(bounds, name_bounds, pad=1.0) or any(_overlaps(name_bounds, item, pad=1.5) for item in occupied_classic):
             text.remove()
+            continue
+
+        block_bounds = name_bounds
+        value_gap_px = renderer.points_to_pixels(2.6)
+        if show_values and not is_group:
+            value_label = formatter(node.value)
+            rem_h_px = max(0.0, name_bounds.y0 - value_gap_px - (bounds.y0 + pad_y_px))
+            value_fit = _fit_measured_text(
+                renderer, value_label, style,
+                max_width=max_width_px, max_height=rem_h_px,
+                preferred=max(design.typography.minimum, name_prop.get_size_in_points() - 1.4),
+                minimum=design.typography.minimum, maximum=design.typography.leaf_max - 1.0,
+                max_lines=1, linespacing=1.0,
+            )
+            if value_fit is not None:
+                _, value_prop, _, _ = value_fit
+                vx, vy = _display_to_data(axis, x_px, name_bounds.y0 - value_gap_px)
+                value_artist = axis.text(
+                    vx, vy, value_label, ha="left", va="top", fontproperties=value_prop,
+                    color=color, alpha=0.84, zorder=4, clip_on=True,
+                )
+                value_artist.set_clip_path(patch)
+                value_artist._pix_region_patch = patch
+                value_artist._pix_role = "value"
+                figure.canvas.draw()
+                value_bounds = value_artist.get_window_extent(renderer)
+                if (
+                    not _inside(bounds, value_bounds, pad=1.0)
+                    or _overlaps(name_bounds, value_bounds, pad=1.0)
+                    or any(_overlaps(value_bounds, item, pad=1.5) for item in occupied_classic)
+                ):
+                    value_artist.remove()
+                else:
+                    block_bounds = Bbox.union([block_bounds, value_bounds])
+                    tracked_text.append((value_artist, patch))
+        tracked_text.append((text, patch))
+        occupied_classic.append(block_bounds)
     return figure
 
 
@@ -1418,7 +1595,7 @@ def render_sunburst(
     figure.canvas.draw()
     renderer = figure.canvas.get_renderer()
     for text, patch in tracked_text:
-        if not _inside(patch.get_window_extent(renderer), text.get_window_extent(renderer), pad=0.5):
+        if not _text_inside_wedge(axis, renderer, text, patch, pad_px=2.0):
             text.remove()
     return figure
 
