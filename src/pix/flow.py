@@ -192,16 +192,29 @@ def flow(
     # Labels are laid out as independent typographic blocks. Their vertical
     # lanes are collision-resolved per column and shifted labels get a subtle
     # leader, which keeps dense and long-label charts readable.
-    subplot_left, subplot_right = 0.105, 0.895
+    wrap_width = max(14, min(24, int(18 + figsize[0] / max(1, max_layer + 1))))
+    outer_left_chars = max(
+        (len(line) for name in layout.layers[0] for line in _wrap_label(name, wrap_width).splitlines()),
+        default=0,
+    )
+    outer_right_chars = max(
+        (len(line) for name in layout.layers[-1] for line in _wrap_label(name, wrap_width).splitlines()),
+        default=0,
+    )
+    fig_width_points = figsize[0] * 72
+    needed_left = (outer_left_chars * 10.0 * 0.62 + 30.0) / fig_width_points
+    needed_right = (outer_right_chars * 10.0 * 0.62 + 30.0) / fig_width_points
+    subplot_left = min(0.24, max(0.105, needed_left))
+    subplot_right = max(0.76, min(0.895, 1.0 - needed_right))
     subplot_width = subplot_right - subplot_left
     edge_extension = subplot_left / subplot_width
+    right_extension = (1.0 - subplot_right) / subplot_width
     axis_height_points = figsize[1] * 72 * (0.775 if (title or subtitle) else 0.855)
-    axis_width_points = figsize[0] * 72 * subplot_width
+    axis_width_points = fig_width_points * subplot_width
     for layer_no, layer_names in enumerate(layout.layers):
         nodes_in_layer = sorted(
             (node_lookup[name] for name in layer_names), key=lambda node: node.order
         )
-        wrap_width = max(14, min(24, int(18 + figsize[0] / max(1, max_layer + 1))))
         wrapped = [_wrap_label(node.name, wrap_width) for node in nodes_in_layer]
         line_counts = [label.count("\n") + 1 for label in wrapped]
         label_heights = [
@@ -213,7 +226,8 @@ def flow(
         for node, label, label_y in zip(nodes_in_layer, wrapped, centers):
             longest_line = max(len(line) for line in label.splitlines())
             width_estimate = (longest_line * 10.0 * 0.56 + 10.0) / axis_width_points
-            side, internal = _label_side(node, max_layer, width_estimate, edge_extension)
+            ext = right_extension if node.layer == max_layer else edge_extension
+            side, internal = _label_side(node, max_layer, width_estimate, ext)
             label_x = node.x0 - 0.014 if side == "left" else node.x1 + 0.014
             alignment = "right" if side == "left" else "left"
             label_area = TextArea(label, textprops={
