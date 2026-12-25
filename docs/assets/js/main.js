@@ -346,6 +346,7 @@ chart.save("wb_world_gdp_flow.png", dpi=150)`;
     const img = pickVisibleImage(trigger);
     if (!img) return;
     clearTimeout(closeTimer);
+    closeTimer = null;
     lastTrigger = trigger;
     currentKey = trigger.getAttribute("data-chart-key") || "";
 
@@ -383,12 +384,13 @@ chart.save("wb_world_gdp_flow.png", dpi=150)`;
   }
 
   function closeLightbox() {
-    if (!lightbox || lightbox.hidden) return;
+    if (!lightbox || lightbox.hidden || closeTimer !== null) return;
     lightbox.classList.remove("is-open");
     if (!reducedMotion && lbImg) lbImg.style.transform = "scale(0.94)";
     const triggerToFocus = lastTrigger;
     lastTrigger = null;
     closeTimer = setTimeout(() => {
+      closeTimer = null;
       lightbox.hidden = true;
       document.body.style.overflow = "";
       resetCodePanel();
@@ -396,7 +398,10 @@ chart.save("wb_world_gdp_flow.png", dpi=150)`;
         lbImg.src = "";
         lbImg.style.transform = "";
       }
-      if (triggerToFocus) triggerToFocus.focus();
+      const target = triggerToFocus?.isConnected ? triggerToFocus :
+        Array.from(document.querySelectorAll(".zoom-btn")).find((btn) =>
+          btn.getAttribute("data-chart-key") === currentKey && btn.tabIndex >= 0);
+      if (target) target.focus({ preventScroll: true });
     }, reducedMotion ? 160 : 220);
   }
 
@@ -428,6 +433,19 @@ chart.save("wb_world_gdp_flow.png", dpi=150)`;
     });
   }
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "Tab") {
+      const controls = Array.from(lightbox.querySelectorAll("button:not([hidden]):not([disabled])"));
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (!first) return;
+      if (!lightbox.contains(document.activeElement) ||
+          (e.shiftKey && document.activeElement === first) ||
+          (!e.shiftKey && document.activeElement === last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    }
   });
 })();
