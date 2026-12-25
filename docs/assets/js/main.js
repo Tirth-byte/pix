@@ -300,10 +300,18 @@ chart.save("wb_world_gdp_flow.png", dpi=150)`;
     });
   }
 
+  // Mobile browser chrome changes viewport height during scrolling.
+  // Rebuild only when the layout width actually changes.
+  let lastLayoutWidth = window.innerWidth || document.documentElement.clientWidth;
   let resizeRaf = 0;
   window.addEventListener("resize", () => {
     cancelAnimationFrame(resizeRaf);
-    resizeRaf = requestAnimationFrame(layoutMarquees);
+    resizeRaf = requestAnimationFrame(() => {
+      const width = window.innerWidth || document.documentElement.clientWidth;
+      if (width === lastLayoutWidth) return;
+      lastLayoutWidth = width;
+      layoutMarquees();
+    });
   });
 
   // 3. Fullscreen chart viewer with Show code toggle (closed by default)
