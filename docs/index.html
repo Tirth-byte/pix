@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pix — Charts from Python, ready to publish.</title>
+  <meta name="description"
+    content="Create Sankey flows, treemaps, sunburst charts, and offline India choropleth maps with Python.">
+  <link rel="canonical" href="https://tirth-byte.github.io/pixcharts/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pix — Charts from Python, ready to publish.">
+  <meta property="og:description"
+    content="Create Sankey flows, treemaps, sunburst charts, and offline India choropleth maps with Python.">
+  <meta property="og:url" content="https://tirth-byte.github.io/pixcharts/">
+  <meta property="og:image" content="https://tirth-byte.github.io/pixcharts/assets/images/real_nfhs5_tfr_dark.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="./assets/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/google-sans-code.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+
+<body>
+  <div id="status-live" class="sr-only" aria-live="polite"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Pix home">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="2" y="2" width="8" height="32" fill="#315F78" />
+          <rect x="13" y="2" width="21" height="17" fill="#5C8F7B" />
+          <rect x="13" y="22" width="12" height="12" fill="#D0A13A" />
+          <rect x="28" y="22" width="6" height="12" fill="#C96F55" />
+        </svg>
+        <span>Pix</span>
+      </a>
+
+      <div class="nav-right">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="https://pypi.org/project/pixcharts/" target="_blank" rel="noopener noreferrer">Docs</a>
+            </li>
+            <li><a href="https://github.com/Tirth-byte/pixcharts" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://pypi.org/project/pixcharts/" target="_blank" rel="noopener noreferrer">PyPI</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero: 1 large 1:1 poster + 3 smaller 1:1 posters -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">Charts from Python, ready to publish.</h1>
+            <p class="hero-sub">Create Sankey flows, treemaps, sunbursts, and offline India choropleths with a single
+              concise API.</p>
+            <div class="hero-actions">
+              <div class="install-cmd">
+                <code>pip install pixcharts</code>
+                <button class="copy-btn" type="button" data-copy="pip install pixcharts"
+                  aria-label="Copy pip install command">Copy</button>
+              </div>
+              <a class="btn-primary" href="https://pypi.org/project/pixcharts/" target="_blank"
+                rel="noopener noreferrer">Get started</a>
+            </div>
+          </div>
+
+          <div class="hero-mosaic" aria-label="Four real-data visualizations created with Pix">
+            <figure class="poster-tile poster-tile--lead">
+              <button class="zoom-btn" type="button" data-chart-key="nfhs5_tfr"
+                data-zoom-caption="Total Fertility Rate in India (2019–21)"
+                data-zoom-attrib="Source: NFHS-5 (2019–21), MoHFW & IIPS, Gov. of India. Boundaries: geoBoundaries IND-ADM1-1811400 (CC BY 2.5 IN) · Not an official Survey of India map."
+                aria-label="View Total Fertility Rate in India map fullscreen">
+                <img src="./assets/images/real_nfhs5_tfr_dark.png"
+                  alt="Total Fertility Rate in India (2019–21, NFHS-5) across all 36 states and union territories"
+                  width="1280" height="1280" fetchpriority="high">
+              </button>
+            </figure>
+
+            <figure class="poster-tile">
+              <button class="zoom-btn" type="button" data-chart-key="union_budget"
+                data-zoom-caption="India Union Budget 2026–27 (Budget Estimates)"
+                data-zoom-attrib="Source: Budget at a Glance 2026–27 (BE), Ministry of Finance, indiabudget.gov.in · Other & Civil Pensions = Other Expenditures (7%) + Civil Pension (2%)."
+                aria-label="View India Union Budget 2026–27 Sankey fullscreen">
+                <img src="./assets/images/real_union_budget_2026_27_dark.png"
+                  alt="India Union Budget 2026–27 (Budget Estimates) Sankey diagram" width="1650" height="1020"
+                  fetchpriority="high">
+              </button>
+            </figure>
+
+            <figure class="poster-tile">
+              <button class="zoom-btn" type="button" data-chart-key="wb_gdp_treemap"
+                data-zoom-caption="Top 12 Economies by GDP (2024)"
+                data-zoom-attrib="Source: World Bank Open Data (NY.GDP.MKTP.CD, 2024), CC BY 4.0."
+                aria-label="View Top 12 Economies by GDP treemap fullscreen">
+                <img src="./assets/images/real_wb_gdp_treemap_dark.png"
+                  alt="Top 12 economies by GDP (World Bank, 2024) treemap" width="1470" height="1148"
+                  fetchpriority="high">
+              </button>
+            </figure>
+
+            <figure class="poster-tile">
+              <button class="zoom-btn" type="button" data-chart-key="wb_pop_sunburst"
+                data-zoom-caption="World Population: Top 12 Countries (2024)"
+                data-zoom-attrib="Source: World Bank Open Data (SP.POP.TOTL, 2024), CC BY 4.0."
+                aria-label="View World Population sunburst fullscreen">
+                <img src="./assets/images/real_wb_pop_sunburst_dark.png"
+                  alt="World population top 12 countries (World Bank, 2024) sunburst chart" width="1344" height="1204"
+                  fetchpriority="high">
+              </button>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Made with Pix: Two marquee rows of 1:1 full-bleed poster cards, 24px gap -->
+    <section class="made-section" aria-label="Made with Pix">
+      <div class="section-header">
+        <h2 class="section-title">Made with Pix</h2>
+        <p class="section-sub">Real public datasets rendered directly with Pix. Click any chart to view fullscreen and
+          inspect its code.</p>
+      </div>
+
+      <div class="marquee-stack">
+        <!-- Row 1 -->
+        <div class="marquee marquee--left">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <figure class="marquee-card">
+                <button class="zoom-btn" type="button" data-chart-key="nfhs5_literacy"
+                  data-zoom-caption="Women's Literacy in India (2019–21)"
+                  data-zoom-attrib="Source: NFHS-5 (2019–21), MoHFW & IIPS, Gov. of India. Boundaries: geoBoundaries IND-ADM1-1811400 (CC BY 2.5 IN) · Not an official Survey of India map."
+                  aria-label="View Women's Literacy in India map fullscreen">
+                  <img src="./assets/images/real_nfhs5_literacy_dark.png"
+                    alt="Women's literacy rate in India (2019–21, NFHS-5)" width="1280" height="1280" loading="lazy">
+                </button>
+              </figure>
+              <figure class="marquee-card">
+                <button class="zoom-btn" type="button" data-chart-key="wb_world_gdp_flow"
+                  data-zoom-caption="Top 12 Economies by Region (2024)"
+                  data-zoom-attrib="Source: World Bank Open Data (NY.GDP.MKTP.CD, 2024), CC BY 4.0."
+                  aria-label="View Top 12 Economies by Region Sankey fullscreen">
+                  <img src="./assets/images/real_wb_world_gdp_flow_dark.png"
+                    alt="Top 12 economies flowing to World Bank regions (2024)" width="1620" height="1200"
+                    loading="lazy">
+                </button>
+              </figure>
+              <figure class="marquee-card">
+                <button class="zoom-btn" type="button" data-chart-key="wb_gdp_treemap"
+                  data-zoom-caption="Top 12 Economies by GDP (2024)"
+                  data-zoom-attrib="Source: World Bank Open Data (NY.GDP.MKTP.CD, 2024), CC BY 4.0."
+                  aria-label="View Top 12 Economies by GDP treemap fullscreen">
+                  <img src="./assets/images/real_wb_gdp_treemap_dark.png"
+                    alt="Top 12 economies by GDP (World Bank, 2024) treemap" width="1470" height="1148" loading="lazy">
+                </button>
+              </figure>
+            </div>
+            <div class="marquee-group" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="marquee marquee--right">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <figure class="marquee-card">
+                <button class="zoom-btn" type="button" data-chart-key="wb_pop_sunburst"
+                  data-zoom-caption="World Population: Top 12 Countries (2024)"
+                  data-zoom-attrib="Source: World Bank Open Data (SP.POP.TOTL, 2024), CC BY 4.0."
+                  aria-label="View World Population sunburst fullscreen">
+                  <img src="./assets/images/real_wb_pop_sunburst_dark.png"
+                    alt="World population top 12 countries (World Bank, 2024) sunburst" width="1344" height="1204"
+                    loading="lazy">
+                </button>
+              </figure>
+              <figure class="marquee-card">
+                <button class="zoom-btn" type="button" data-chart-key="union_budget"
+                  data-zoom-caption="India Union Budget 2026–27 (Budget Estimates)"
+                  data-zoom-attrib="Source: Budget at a Glance 2026–27 (BE), Ministry of Finance, indiabudget.gov.in · Other & Civil Pensions = Other Expenditures (7%) + Civil Pension (2%)."
+                  aria-label="View India Union Budget 2026–27 Sankey fullscreen">
+                  <img src="./assets/images/real_union_budget_2026_27_dark.png"
+                    alt="India Union Budget 2026–27 (Budget Estimates) Sankey diagram" width="1650" height="1020"
+                    loading="lazy">
+                </button>
+              </figure>
+              <figure class="marquee-card">
+                <button class="zoom-btn" type="button" data-chart-key="nfhs5_tfr"
+                  data-zoom-caption="Total Fertility Rate in India (2019–21)"
+                  data-zoom-attrib="Source: NFHS-5 (2019–21), MoHFW & IIPS, Gov. of India. Boundaries: geoBoundaries IND-ADM1-1811400 (CC BY 2.5 IN) · Not an official Survey of India map."
+                  aria-label="View Total Fertility Rate in India map fullscreen">
+                  <img src="./assets/images/real_nfhs5_tfr_dark.png"
+                    alt="Total Fertility Rate in India (2019–21, NFHS-5)" width="1280" height="1280" loading="lazy">
+                </button>
+              </figure>
+            </div>
+            <div class="marquee-group" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="gallery-docs-line">
+        <a class="docs-cta" href="https://pypi.org/project/pixcharts/" target="_blank" rel="noopener noreferrer">
+          <span>Read the docs to make your first chart</span>
+          <svg class="docs-cta-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <!-- Minimal footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="https://github.com/Tirth-byte/pixcharts" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://pypi.org/project/pixcharts/" target="_blank" rel="noopener noreferrer">PyPI</a></li>
+        <li><a href="https://pypi.org/project/pixcharts/" target="_blank" rel="noopener noreferrer">Docs</a></li>
+        <li><a href="https://tirthkavar.is-a.dev/" target="_blank" rel="noopener noreferrer">Tirth Kavar</a></li>
+      </ul>
+
+      <div class="footer-legal">
+        <p>
+          Original Pix code is <a href="https://github.com/Tirth-byte/pixcharts/blob/main/LICENSE" target="_blank"
+            rel="noopener noreferrer">MIT licensed</a>. Bundled India ADM1 boundaries (geoBoundaries
+          <code>IND-ADM1-1811400</code>; DataMeet India &amp; Election Commission of India) are separately redistributed
+          under <a href="https://github.com/Tirth-byte/pixcharts/blob/main/src/pix/data/INDIA_ADM1_METADATA.md"
+            target="_blank" rel="noopener noreferrer">CC BY 2.5 IN</a> and are not an official Survey of India product.
+        </p>
+        <p>© 2026 Tirth Kavar.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen chart viewer -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-bar">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close fullscreen view">×</button>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <div class="lightbox-footer">
+      <button id="lightbox-code-toggle" class="lightbox-text-link" type="button" aria-expanded="false"
+        aria-controls="lightbox-code-panel">Show code</button>
+      <button id="lightbox-code-copy" class="lightbox-text-link" type="button" hidden>Copy</button>
+    </div>
+    <div id="lightbox-code-panel" class="lightbox-code-panel" hidden>
+      <pre><code id="lightbox-code"></code></pre>
+    </div>
+    <p id="lightbox-attrib" class="lightbox-attrib"></p>
+  </div>
+
+  <script src="./assets/js/main.js" defer></script>
+</body>
+
+</html>

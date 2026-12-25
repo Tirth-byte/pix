@@ -1,0 +1,17 @@
+flow_stage,source,target,value_pct
+inflow,Borrowings & Other Liabilities,Union Budget 2026–27 (BE),24
+inflow,Income Tax (incl. STT),Union Budget 2026–27 (BE),21
+inflow,Corporation Tax,Union Budget 2026–27 (BE),18
+inflow,GST & Other Taxes,Union Budget 2026–27 (BE),15
+inflow,Non-Tax Revenue,Union Budget 2026–27 (BE),10
+inflow,Union Excise Duties,Union Budget 2026–27 (BE),6
+inflow,Customs,Union Budget 2026–27 (BE),4
+inflow,Non-Debt Capital Receipts,Union Budget 2026–27 (BE),2
+outflow,Union Budget 2026–27 (BE),States' Share of Taxes & Duties,22
+outflow,Union Budget 2026–27 (BE),Interest Payments,20
+outflow,Union Budget 2026–27 (BE),Central Sector Schemes,17
+outflow,Union Budget 2026–27 (BE),Defence,11
+outflow,Union Budget 2026–27 (BE),Centrally Sponsored Schemes,8
+outflow,Union Budget 2026–27 (BE),Finance Commission Transfers,7
+outflow,Union Budget 2026–27 (BE),Major Subsidies,6
+outflow,Union Budget 2026–27 (BE),Other & Civil Pensions,9
